@@ -1,0 +1,1969 @@
+
+<!DOCTYPE html>
+<html lang="cs">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>My Home Adventure – Učitel</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+
+        .teacher-login {
+            max-width: 460px;
+            margin: 70px auto;
+            padding: 35px;
+            background: white;
+            border-radius: 25px;
+            box-shadow: var(--shadow-large);
+        }
+
+        .teacher-login h1 {
+            color: var(--primary-dark);
+            text-align: center;
+        }
+
+        .teacher-login .btn {
+            width: 100%;
+        }
+
+        .teacher-logo {
+            text-align: center;
+            font-size: 75px;
+        }
+
+        .teacher-toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 25px;
+        }
+
+        .teacher-toolbar select {
+            width: auto;
+            min-width: 200px;
+        }
+
+        .teacher-navigation {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            padding: 15px;
+            margin-bottom: 25px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+        }
+
+        .teacher-nav {
+            padding: 12px 18px;
+            border: 0;
+            border-radius: 10px;
+            background: #EAF1E7;
+            color: var(--text);
+            font-weight: 650;
+        }
+
+        .teacher-nav.active {
+            background: var(--primary);
+            color: white;
+        }
+
+        .teacher-view {
+            animation: fadeIn .25s ease;
+        }
+
+        .teacher-village {
+            display: grid;
+            grid-template-columns: repeat(
+                auto-fill,
+                minmax(230px, 1fr)
+            );
+
+            gap: 25px;
+            padding: 30px;
+
+            background: #B5D99A;
+
+            background-image:
+                radial-gradient(
+                    circle at 10% 15%,
+                    #D1E8BA 0,
+                    transparent 20%
+                ),
+                radial-gradient(
+                    circle at 90% 80%,
+                    #91BF75 0,
+                    transparent 30%
+                );
+
+            border: 8px solid #DDEBCF;
+            border-radius: 25px;
+        }
+
+        .village-plot {
+            position: relative;
+            padding: 15px;
+            border: 3px solid #A1C786;
+            border-radius: 20px;
+            background: #E4F0D3;
+            text-align: center;
+            cursor: pointer;
+            transition: transform .2s;
+        }
+
+        .village-plot:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary);
+        }
+
+        .village-plot svg {
+            width: 100%;
+            max-height: 220px;
+        }
+
+        .village-plot h3 {
+            margin: 10px 0 5px;
+        }
+
+        .plot-avatar {
+            position: absolute;
+            right: 12px;
+            bottom: 45px;
+            width: 65px;
+        }
+
+        .plot-avatar svg {
+            width: 100%;
+        }
+
+        .plot-details {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            font-size: 13px;
+        }
+
+        .status-label {
+            display: inline-block;
+            border-radius: 20px;
+            padding: 5px 10px;
+            font-size: 12px;
+            font-weight: 650;
+        }
+
+        .status-active {
+            background: #DFF1DC;
+            color: #387446;
+        }
+
+        .status-closed {
+            background: #F7DDDD;
+            color: #AA4148;
+        }
+
+        .status-progress {
+            background: #FFF1C7;
+            color: #866521;
+        }
+
+        .student-detail-grid {
+            display: grid;
+            grid-template-columns: 220px 1fr;
+            gap: 25px;
+        }
+
+        .student-avatar {
+            padding: 20px;
+            background: #E5F0DC;
+            border-radius: 20px;
+            text-align: center;
+        }
+
+        .student-avatar svg {
+            max-height: 280px;
+        }
+
+        .student-description {
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+            padding: 20px;
+            background: #F2F6EE;
+            border-radius: 15px;
+        }
+
+        .student-detail-house {
+            padding: 20px;
+            margin: 20px 0;
+            background: #E7F2DE;
+            border-radius: 20px;
+            text-align: center;
+        }
+
+        .student-detail-house svg {
+            max-height: 330px;
+        }
+
+        .teacher-filter-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .teacher-filter-row > * {
+            flex: 1;
+            min-width: 160px;
+        }
+
+        .award-options {
+            display: grid;
+            grid-template-columns: repeat(
+                auto-fit,
+                minmax(240px, 1fr)
+            );
+            gap: 15px;
+        }
+
+        .award-option {
+            padding: 18px;
+            border: 2px solid #DCE5D8;
+            background: white;
+            border-radius: 15px;
+        }
+
+        .award-option h3 {
+            margin-bottom: 8px;
+        }
+
+        .award-option label {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .award-option input[type="checkbox"],
+        .checkbox-line input {
+            width: 20px;
+            height: 20px;
+            accent-color: var(--primary);
+        }
+
+        .checkbox-line {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin: 15px 0;
+        }
+
+        .award-controls {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        .presentation-stage {
+            position: fixed;
+            inset: 0;
+            z-index: 5000;
+            background: #F5F5EB;
+            overflow-y: auto;
+            padding: 25px;
+        }
+
+        .presentation-toolbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 25px;
+        }
+
+        .presentation-content {
+            max-width: 1400px;
+            margin: auto;
+        }
+
+        .presentation-content h1 {
+            font-size: clamp(30px, 4vw, 55px);
+        }
+
+        .presentation-content h2 {
+            color: var(--primary-dark);
+        }
+
+        .presentation-hero {
+            display: grid;
+            grid-template-columns: 220px 1fr 1fr;
+            align-items: center;
+            gap: 25px;
+            margin-bottom: 30px;
+            padding: 25px;
+            background: white;
+            border-radius: 25px;
+        }
+
+        .presentation-hero svg {
+            max-height: 330px;
+        }
+
+        .presentation-description {
+            font-size: 21px;
+            line-height: 1.8;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+        }
+
+        .presentation-items {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .presentation-item {
+            padding: 18px;
+            background: white;
+            border-radius: 15px;
+            text-align: center;
+            min-width: 100px;
+        }
+
+        .presentation-item-icon {
+            font-size: 55px;
+        }
+
+        .award-fullscreen {
+            position: fixed;
+            inset: 0;
+            z-index: 6000;
+            overflow-y: auto;
+            padding: 25px;
+            background: #17263F;
+            color: white;
+        }
+
+        .award-fullscreen .award-stage {
+            min-height: 75vh;
+        }
+
+        .award-fullscreen .award-controls {
+            padding-bottom: 20px;
+        }
+
+        .award-winner-list {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+
+        .award-winner-card {
+            min-width: 170px;
+            text-align: center;
+        }
+
+        .award-winner-card svg {
+            max-height: 220px;
+        }
+
+        .class-card {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            padding: 20px;
+            margin-bottom: 12px;
+            border: 2px solid #E1E9DD;
+            border-radius: 15px;
+            background: white;
+        }
+
+        .class-code {
+            display: inline-block;
+            padding: 8px 14px;
+            border-radius: 8px;
+            background: #E4F1DE;
+            color: var(--primary-dark);
+            font-family: monospace;
+            font-size: 22px;
+            font-weight: 750;
+            letter-spacing: 2px;
+        }
+
+        .teacher-danger-zone {
+            background: #FFF1F1;
+            border: 2px solid #EDCACA;
+            border-radius: 15px;
+            padding: 20px;
+            margin-top: 25px;
+        }
+
+        .wide-modal {
+            width: min(1200px, calc(100% - 30px));
+        }
+
+        .mistake-card {
+            padding: 15px;
+            margin: 10px 0;
+            background: #FFF1EF;
+            border-left: 5px solid var(--danger);
+            border-radius: 8px;
+        }
+
+        .mistake-card p {
+            margin: 5px 0;
+        }
+
+        .grammar-progress-row {
+            padding: 15px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .grammar-progress-heading {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 8px;
+        }
+
+        @media (max-width: 760px) {
+
+            .teacher-dashboard {
+                padding: 15px;
+            }
+
+            .student-detail-grid,
+            .presentation-hero {
+                grid-template-columns: 1fr;
+            }
+
+            .teacher-village {
+                padding: 15px;
+                gap: 15px;
+            }
+
+            .teacher-navigation {
+                flex-wrap: nowrap;
+                overflow-x: auto;
+            }
+
+            .teacher-nav {
+                white-space: nowrap;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+
+    <!-- =========================================
+         LOADING
+    ========================================== -->
+
+    <div id="teacherLoading"
+         class="loading-screen">
+
+        <div class="loading-house">🏡</div>
+
+        <h1>My Home Adventure</h1>
+
+        <div class="spinner"></div>
+
+        <p>Načítání učitelského rozhraní...</p>
+
+    </div>
+
+
+    <!-- =========================================
+         NOTIFICATIONS
+    ========================================== -->
+
+    <div id="toastContainer"
+         class="toast-container"
+         aria-live="polite">
+    </div>
+
+
+    <!-- =========================================
+         TEACHER LOGIN
+    ========================================== -->
+
+    <section id="teacherLoginScreen"
+             class="screen hidden">
+
+        <div class="teacher-login">
+
+            <div class="teacher-logo">🏡</div>
+
+            <h1>My Home Adventure</h1>
+
+            <p style="text-align:center;">
+                Soukromé učitelské rozhraní
+            </p>
+
+            <form id="teacherLoginForm">
+
+                <div class="form-group">
+
+                    <label for="teacherEmail">
+                        E-mail
+                    </label>
+
+                    <input id="teacherEmail"
+                           type="email"
+                           autocomplete="username"
+                           required>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="teacherPassword">
+                        Heslo
+                    </label>
+
+                    <input id="teacherPassword"
+                           type="password"
+                           autocomplete="current-password"
+                           required>
+
+                </div>
+
+                <p id="teacherLoginError"
+                   class="error-message"
+                   aria-live="polite">
+                </p>
+
+                <button id="teacherLoginBtn"
+                        type="submit"
+                        class="btn btn-primary btn-large">
+
+                    Přihlásit se
+
+                </button>
+
+            </form>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================================
+         TEACHER HEADER
+    ========================================== -->
+
+    <header id="teacherHeader"
+            class="game-header hidden">
+
+        <div class="brand">
+
+            <span class="brand-icon">🏡</span>
+
+            <div>
+
+                <h1>My Home Adventure</h1>
+
+                <span>Teacher Dashboard</span>
+
+            </div>
+
+        </div>
+
+        <div>
+
+            <span id="teacherAccount"></span>
+
+            <button id="teacherLogoutBtn"
+                    class="btn btn-secondary">
+
+                Odhlásit se
+
+            </button>
+
+        </div>
+
+    </header>
+
+
+    <!-- =========================================
+         MAIN DASHBOARD
+    ========================================== -->
+
+    <main id="teacherDashboard"
+          class="teacher-dashboard hidden">
+
+        <div class="view-heading">
+
+            <div>
+
+                <h1>Učitelský přehled</h1>
+
+                <p>
+                    Spravuj třídy a objevuj světy žáků.
+                </p>
+
+            </div>
+
+            <button id="createClassBtn"
+                    class="btn btn-primary">
+
+                + Nová třída
+
+            </button>
+
+        </div>
+
+
+        <!-- CLASS SELECTION -->
+
+        <div class="teacher-toolbar">
+
+            <label for="classSelector">
+
+                Vybraná třída:
+
+            </label>
+
+            <select id="classSelector">
+
+                <option value="">
+                    Vyber třídu
+                </option>
+
+            </select>
+
+            <span id="currentClassCode"
+                  class="class-code hidden">
+            </span>
+
+            <span id="currentClassStatus"></span>
+
+            <button id="copyClassCodeBtn"
+                    class="btn btn-secondary">
+
+                Kopírovat kód
+
+            </button>
+
+            <button id="copyGameLinkBtn"
+                    class="btn btn-secondary">
+
+                Kopírovat odkaz na hru
+
+            </button>
+
+        </div>
+
+
+        <!-- EMPTY STATE -->
+
+        <div id="noClassSelected"
+             class="teacher-panel">
+
+            <h2>Vítej ve své vesnici!</h2>
+
+            <p>
+                Nejprve vytvoř novou herní třídu
+                nebo vyber již existující.
+            </p>
+
+            <p>
+                Žákům potom stačí předat kód třídy
+                a odkaz na hru.
+            </p>
+
+        </div>
+
+
+        <div id="classDashboard"
+             class="hidden">
+
+
+            <!-- CLASS STATISTICS -->
+
+            <div class="teacher-stats">
+
+                <div class="teacher-stat-card">
+
+                    <span>Připojení žáci</span>
+
+                    <strong id="totalPlayers">0</strong>
+
+                </div>
+
+                <div class="teacher-stat-card">
+
+                    <span>Dokončený příběh</span>
+
+                    <strong id="completedPlayers">0</strong>
+
+                </div>
+
+                <div class="teacher-stat-card">
+
+                    <span>Odevzdané světy</span>
+
+                    <strong id="submittedPlayers">0</strong>
+
+                </div>
+
+                <div class="teacher-stat-card">
+
+                    <span>Průměrná úspěšnost</span>
+
+                    <strong id="averageAccuracy">0 %</strong>
+
+                </div>
+
+                <div class="teacher-stat-card">
+
+                    <span>Zachráněná zvířata</span>
+
+                    <strong id="totalPets">0</strong>
+
+                </div>
+
+                <div class="teacher-stat-card">
+
+                    <span>Celkem vydělané mince</span>
+
+                    <strong id="totalCoins">0</strong>
+
+                </div>
+
+            </div>
+
+
+            <!-- NAVIGATION -->
+
+            <nav id="teacherNavigation"
+                 class="teacher-navigation">
+
+                <button class="teacher-nav active"
+                        data-teacher-view="village">
+
+                    🏘️ Naše vesnice
+
+                </button>
+
+                <button class="teacher-nav"
+                        data-teacher-view="players">
+
+                    👥 Žáci
+
+                </button>
+
+                <button class="teacher-nav"
+                        data-teacher-view="statistics">
+
+                    📊 Statistiky
+
+                </button>
+
+                <button class="teacher-nav"
+                        data-teacher-view="presentation">
+
+                    🎤 Prezentace
+
+                </button>
+
+                <button class="teacher-nav"
+                        data-teacher-view="voting">
+
+                    🗳️ Hlasování
+
+                </button>
+
+                <button class="teacher-nav"
+                        data-teacher-view="awards">
+
+                    🏆 Ocenění
+
+                </button>
+
+                <button class="teacher-nav"
+                        data-teacher-view="settings">
+
+                    ⚙️ Nastavení
+
+                </button>
+
+            </nav>
+
+
+            <!-- =================================
+                 CLASS VILLAGE
+            ================================== -->
+
+            <section id="villageTeacherView"
+                     class="teacher-view">
+
+                <div class="view-heading">
+
+                    <div>
+
+                        <h1>🏘️ Our Class Village</h1>
+
+                        <p>
+                            Domy se aktualizují podle
+                            uloženého postupu žáků.
+                        </p>
+
+                    </div>
+
+                    <button id="projectVillageBtn"
+                            class="btn btn-primary">
+
+                        Promítnout vesnici
+
+                    </button>
+
+                </div>
+
+                <div class="teacher-filter-row">
+
+                    <input id="villageSearch"
+                           type="search"
+                           placeholder="Vyhledat žáka...">
+
+                    <select id="villageFilter">
+
+                        <option value="all">
+                            Všichni žáci
+                        </option>
+
+                        <option value="submitted">
+                            Pouze odevzdané světy
+                        </option>
+
+                        <option value="completed">
+                            Dokončené hry
+                        </option>
+
+                        <option value="playing">
+                            Rozehrané hry
+                        </option>
+
+                    </select>
+
+                </div>
+
+                <div id="teacherVillage"
+                     class="teacher-village">
+                </div>
+
+            </section>
+
+
+            <!-- =================================
+                 PLAYERS
+            ================================== -->
+
+            <section id="playersTeacherView"
+                     class="teacher-view hidden">
+
+                <div class="view-heading">
+
+                    <div>
+
+                        <h1>👥 Přehled žáků</h1>
+
+                        <p>
+                            Individuální výsledky a herní postup.
+                        </p>
+
+                    </div>
+
+                    <button id="exportPlayersBtn"
+                            class="btn btn-primary">
+
+                        Exportovat CSV
+
+                    </button>
+
+                </div>
+
+                <div class="teacher-panel">
+
+                    <div class="teacher-filter-row">
+
+                        <input id="playerSearch"
+                               type="search"
+                               placeholder="Vyhledat žáka...">
+
+                        <select id="playerSort">
+
+                            <option value="name">
+                                Podle jména
+                            </option>
+
+                            <option value="accuracy">
+                                Podle úspěšnosti
+                            </option>
+
+                            <option value="coins">
+                                Podle mincí
+                            </option>
+
+                            <option value="missions">
+                                Podle dokončených misí
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                    <div class="table-wrapper">
+
+                        <table>
+
+                            <thead>
+
+                                <tr>
+
+                                    <th>Žák</th>
+
+                                    <th>Mise</th>
+
+                                    <th>Správně</th>
+
+                                    <th>Chybně</th>
+
+                                    <th>Úspěšnost</th>
+
+                                    <th>Mince</th>
+
+                                    <th>Odevzdáno</th>
+
+                                    <th>Detail</th>
+
+                                </tr>
+
+                            </thead>
+
+                            <tbody id="playersTableBody">
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- =================================
+                 STATISTICS
+            ================================== -->
+
+            <section id="statisticsTeacherView"
+                     class="teacher-view hidden">
+
+                <div class="view-heading">
+
+                    <div>
+
+                        <h1>📊 Výsledky angličtiny</h1>
+
+                        <p>
+                            Přehled úspěšnosti a nejčastějších chyb.
+                        </p>
+
+                    </div>
+
+                    <button id="exportAnswersBtn"
+                            class="btn btn-primary">
+
+                        Exportovat odpovědi
+
+                    </button>
+
+                </div>
+
+                <div class="teacher-panel">
+
+                    <h2>Úspěšnost podle témat</h2>
+
+                    <div id="grammarStatistics"></div>
+
+                </div>
+
+                <div class="teacher-panel">
+
+                    <h2>Úspěšnost podle typu úkolu</h2>
+
+                    <div id="taskTypeStatistics"></div>
+
+                </div>
+
+                <div class="teacher-panel">
+
+                    <h2>Nejproblematičtější otázky</h2>
+
+                    <div id="commonMistakes"></div>
+
+                </div>
+
+            </section>
+
+
+            <!-- =================================
+                 PRESENTATION
+            ================================== -->
+
+            <section id="presentationTeacherView"
+                     class="teacher-view hidden">
+
+                <div class="view-heading">
+
+                    <div>
+
+                        <h1>🎤 Show your home!</h1>
+
+                        <p>
+                            Vyber žáka a promítni jeho svět
+                            na interaktivní tabuli.
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="teacher-panel">
+
+                    <label class="checkbox-line">
+
+                        <input id="presentationSubmittedOnly"
+                               type="checkbox"
+                               checked>
+
+                        Zobrazovat pouze odevzdané světy
+
+                    </label>
+
+                    <label class="checkbox-line">
+
+                        <input id="presentationShowText"
+                               type="checkbox"
+                               checked>
+
+                        Zobrazovat anglický popis postavy
+
+                    </label>
+
+                    <label class="checkbox-line">
+
+                        <input id="presentationShowSpeaking"
+                               type="checkbox">
+
+                        Zobrazovat připravený text prezentace
+
+                    </label>
+
+                    <p class="small-note">
+
+                        V prezentačním režimu se nebudou
+                        zobrazovat gramatické chyby ani
+                        individuální procentuální úspěšnost.
+
+                    </p>
+
+                    <button id="startPresentationsBtn"
+                            class="btn btn-primary btn-large">
+
+                        Spustit prezentace
+
+                    </button>
+
+                </div>
+
+                <div id="presentationPlayerList"
+                     class="teacher-village">
+                </div>
+
+            </section>
+
+
+            <!-- =================================
+                 VOTING
+            ================================== -->
+
+            <section id="votingTeacherView"
+                     class="teacher-view hidden">
+
+                <div class="view-heading">
+
+                    <div>
+
+                        <h1>🗳️ Hlasování třídy</h1>
+
+                        <p>
+                            Žáci mohou ocenit tvorbu spolužáků.
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="teacher-panel">
+
+                    <h2>Stav hlasování</h2>
+
+                    <p id="votingStateText">
+                        Hlasování je uzavřené.
+                    </p>
+
+                    <label class="checkbox-line">
+
+                        <input id="voteHouseEnabled"
+                               type="checkbox"
+                               checked>
+
+                        🏡 Best Dream House
+
+                    </label>
+
+                    <label class="checkbox-line">
+
+                        <input id="voteCharacterEnabled"
+                               type="checkbox"
+                               checked>
+
+                        👑 Best Character
+
+                    </label>
+
+                    <p class="small-note">
+
+                        Každý žák bude moci hlasovat
+                        jednou v každé povolené kategorii.
+                        Pro sebe hlasovat nesmí.
+
+                    </p>
+
+                    <div class="teacher-toolbar">
+
+                        <button id="openVotingBtn"
+                                class="btn btn-primary">
+
+                            Zahájit hlasování
+
+                        </button>
+
+                        <button id="closeVotingBtn"
+                                class="btn btn-secondary">
+
+                            Ukončit hlasování
+
+                        </button>
+
+                    </div>
+
+                    <p id="votingTeacherStatus"
+                       class="information-message">
+                    </p>
+
+                </div>
+
+                <div class="teacher-panel">
+
+                    <h2>Výsledky hlasování</h2>
+
+                    <p>
+                        Tyto výsledky jsou určeny pouze učiteli.
+                    </p>
+
+                    <div id="votingResults"></div>
+
+                </div>
+
+            </section>
+
+
+            <!-- =================================
+                 AWARDS
+            ================================== -->
+
+            <section id="awardsTeacherView"
+                     class="teacher-view hidden">
+
+                <div class="view-heading">
+
+                    <div>
+
+                        <h1>🏆 Awards Ceremony</h1>
+
+                        <p>
+                            Připrav závěrečné slavnostní vyhlášení.
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="teacher-panel">
+
+                    <h2>Nastavení ocenění</h2>
+
+                    <label class="checkbox-line">
+
+                        <input id="awardMultipleWinners"
+                               type="checkbox"
+                               checked>
+
+                        Jeden žák může získat více ocenění
+
+                    </label>
+
+                    <label class="checkbox-line">
+
+                        <input id="awardCompletedOnly"
+                               type="checkbox"
+                               checked>
+
+                        Do automatických ocenění zahrnout
+                        pouze žáky s dokončeným příběhem
+
+                    </label>
+
+                    <div class="form-group">
+
+                        <label for="awardWinnerCount">
+                            Počet oceněných v kategorii
+                        </label>
+
+                        <select id="awardWinnerCount">
+
+                            <option value="1">
+                                První místo
+                            </option>
+
+                            <option value="3">
+                                První tři místa
+                            </option>
+
+                            <option value="ties">
+                                Všichni se shodným nejlepším výsledkem
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                    <button id="calculateAwardsBtn"
+                            class="btn btn-primary">
+
+                        Vypočítat ocenění
+
+                    </button>
+
+                </div>
+
+
+                <!-- AUTOMATIC AWARDS -->
+
+                <div class="teacher-panel">
+
+                    <h2>Automatická ocenění</h2>
+
+                    <p>
+                        Vyber kategorie, které chceš vyhlásit.
+                    </p>
+
+                    <div id="automaticAwards"
+                         class="award-options">
+                    </div>
+
+                </div>
+
+
+                <!-- TEACHER AWARDS -->
+
+                <div class="teacher-panel">
+
+                    <h2>Ocenění podle tvého výběru</h2>
+
+                    <div id="manualAwards"
+                         class="award-options">
+                    </div>
+
+                </div>
+
+
+                <!-- VOTING AWARDS -->
+
+                <div class="teacher-panel">
+
+                    <h2>Ocenění z hlasování třídy</h2>
+
+                    <div id="votingAwards"
+                         class="award-options">
+                    </div>
+
+                </div>
+
+
+                <!-- PREVIEW -->
+
+                <div class="teacher-panel">
+
+                    <h2>Soukromý náhled vítězů</h2>
+
+                    <div id="awardPreview"></div>
+
+                </div>
+
+
+                <div class="award-controls">
+
+                    <button id="saveAwardsBtn"
+                            class="btn btn-secondary">
+
+                        Uložit ocenění
+
+                    </button>
+
+                    <button id="startAwardsCeremonyBtn"
+                            class="btn btn-gold btn-large">
+
+                        🏆 Zahájit slavnostní vyhlášení
+
+                    </button>
+
+                </div>
+
+            </section>
+
+
+            <!-- =================================
+                 CLASS SETTINGS
+            ================================== -->
+
+            <section id="settingsTeacherView"
+                     class="teacher-view hidden">
+
+                <h1>⚙️ Nastavení třídy</h1>
+
+                <div class="teacher-panel">
+
+                    <h2>Informace o třídě</h2>
+
+                    <div class="form-group">
+
+                        <label for="settingsClassName">
+
+                            Název třídy
+
+                        </label>
+
+                        <input id="settingsClassName"
+                               type="text"
+                               maxlength="50">
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label>Herní kód</label>
+
+                        <div id="settingsClassCode"
+                             class="class-code">
+                        </div>
+
+                    </div>
+
+                    <button id="saveClassSettingsBtn"
+                            class="btn btn-primary">
+
+                        Uložit změny
+
+                    </button>
+
+                </div>
+
+                <div class="teacher-panel">
+
+                    <h2>Přístup žáků</h2>
+
+                    <p id="classAccessStatus"></p>
+
+                    <div class="teacher-toolbar">
+
+                        <button id="activateClassBtn"
+                                class="btn btn-primary">
+
+                            Otevřít hru
+
+                        </button>
+
+                        <button id="deactivateClassBtn"
+                                class="btn btn-secondary">
+
+                            Uzavřít hru
+
+                        </button>
+
+                    </div>
+
+                    <p class="small-note">
+
+                        Uzavření hry zastaví další online
+                        ukládání žákovského postupu.
+                        Již uložená data zůstanou zachována.
+
+                    </p>
+
+                </div>
+
+                <div class="teacher-panel">
+
+                    <h2>Všechny herní třídy</h2>
+
+                    <div id="allClassesList"></div>
+
+                </div>
+
+                <div class="teacher-danger-zone">
+
+                    <h2>Odstranění dat</h2>
+
+                    <p>
+
+                        Tato akce trvale odstraní uložená
+                        data vybrané herní třídy.
+                        Před odstraněním exportuj výsledky.
+
+                    </p>
+
+                    <button id="deleteClassBtn"
+                            class="btn btn-danger">
+
+                        Odstranit vybranou třídu
+
+                    </button>
+
+                </div>
+
+            </section>
+
+        </div>
+
+    </main>
+
+
+    <!-- =========================================
+         CREATE CLASS MODAL
+    ========================================== -->
+
+    <dialog id="createClassModal"
+            class="game-modal">
+
+        <div class="modal-header">
+
+            <h2>Vytvořit novou třídu</h2>
+
+            <button class="close-modal"
+                    data-close="createClassModal">
+
+                ×
+
+            </button>
+
+        </div>
+
+        <form id="createClassForm">
+
+            <div class="form-group">
+
+                <label for="newClassName">
+
+                    Název třídy
+
+                </label>
+
+                <input id="newClassName"
+                       type="text"
+                       placeholder="Např. 6.A"
+                       maxlength="50"
+                       required>
+
+            </div>
+
+            <div class="form-group">
+
+                <label for="newClassCode">
+
+                    Kód pro připojení žáků
+
+                </label>
+
+                <input id="newClassCode"
+                       type="text"
+                       placeholder="Např. HOME6A"
+                       maxlength="20"
+                       required>
+
+            </div>
+
+            <button id="generateClassCodeBtn"
+                    type="button"
+                    class="btn btn-secondary">
+
+                🎲 Vygenerovat náhodný kód
+
+            </button>
+
+            <p class="small-note">
+
+                Používej 3 až 20 znaků,
+                bez mezer a diakritiky.
+                Povolená jsou písmena, číslice a pomlčky.
+
+            </p>
+
+            <p id="createClassError"
+               class="error-message">
+            </p>
+
+            <button type="submit"
+                    id="confirmCreateClassBtn"
+                    class="btn btn-primary btn-large">
+
+                Vytvořit třídu
+
+            </button>
+
+        </form>
+
+    </dialog>
+
+
+    <!-- =========================================
+         STUDENT DETAIL
+    ========================================== -->
+
+    <dialog id="studentDetailModal"
+            class="game-modal wide-modal">
+
+        <div class="modal-header">
+
+            <h2 id="studentDetailName">
+                Detail žáka
+            </h2>
+
+            <button class="close-modal"
+                    data-close="studentDetailModal">
+
+                ×
+
+            </button>
+
+        </div>
+
+        <div class="student-detail-grid">
+
+            <div id="studentDetailAvatar"
+                 class="student-avatar">
+            </div>
+
+            <div>
+
+                <h2 id="studentDetailTitle"></h2>
+
+                <div id="studentDetailDescription"
+                     class="student-description">
+                </div>
+
+                <div id="studentDetailStats"
+                     class="teacher-stats">
+                </div>
+
+            </div>
+
+        </div>
+
+        <div id="studentDetailHouse"
+             class="student-detail-house">
+        </div>
+
+        <h2>Místnosti</h2>
+
+        <div id="studentDetailRooms"
+             class="house-rooms-grid">
+        </div>
+
+        <h2>Domácí zvířata</h2>
+
+        <div id="studentDetailPets"
+             class="presentation-items">
+        </div>
+
+        <h2>Sběratelské předměty</h2>
+
+        <div id="studentDetailCollections"
+             class="presentation-items">
+        </div>
+
+        <h2>Herní odznaky</h2>
+
+        <div id="studentDetailAchievements"></div>
+
+        <h2>Připravená ústní prezentace</h2>
+
+        <div id="studentDetailSpeaking"
+             class="student-description">
+        </div>
+
+        <h2>Úspěšnost podle témat</h2>
+
+        <div id="studentDetailGrammar"></div>
+
+        <h2>Chybné odpovědi</h2>
+
+        <div id="studentDetailMistakes"></div>
+
+        <div class="teacher-toolbar">
+
+            <button id="projectStudentBtn"
+                    class="btn btn-primary">
+
+                🎤 Promítnout svět žáka
+
+            </button>
+
+            <button id="exportStudentBtn"
+                    class="btn btn-secondary">
+
+                Exportovat výsledky žáka
+
+            </button>
+
+            <button id="deleteStudentBtn"
+                    class="btn btn-danger">
+
+                Odstranit žáka
+
+            </button>
+
+        </div>
+
+    </dialog>
+
+
+    <!-- =========================================
+         FULLSCREEN VILLAGE
+    ========================================== -->
+
+    <section id="villagePresentation"
+             class="presentation-stage hidden">
+
+        <div class="presentation-toolbar">
+
+            <h1>🏘️ Our Class Village</h1>
+
+            <button id="closeVillagePresentationBtn"
+                    class="btn btn-secondary">
+
+                Zavřít promítání
+
+            </button>
+
+        </div>
+
+        <div id="projectedVillage"
+             class="teacher-village">
+        </div>
+
+    </section>
+
+
+    <!-- =========================================
+         FULLSCREEN STUDENT PRESENTATION
+    ========================================== -->
+
+    <section id="studentPresentation"
+             class="presentation-stage hidden">
+
+        <div class="presentation-toolbar">
+
+            <button id="previousPresentationBtn"
+                    class="btn btn-secondary">
+
+                ← Předchozí
+
+            </button>
+
+            <span id="presentationCounter"></span>
+
+            <button id="nextPresentationBtn"
+                    class="btn btn-primary">
+
+                Další →
+
+            </button>
+
+            <button id="fullscreenPresentationBtn"
+                    class="btn btn-secondary">
+
+                Celá obrazovka
+
+            </button>
+
+            <button id="closePresentationBtn"
+                    class="btn btn-secondary">
+
+                Zavřít
+
+            </button>
+
+        </div>
+
+        <div class="presentation-content">
+
+            <h1 id="presentationStudentName"></h1>
+
+            <div class="presentation-hero">
+
+                <div id="presentationAvatar"></div>
+
+                <div id="presentationDescription"
+                     class="presentation-description">
+                </div>
+
+                <div id="presentationHouse"></div>
+
+            </div>
+
+            <h2>My rooms</h2>
+
+            <div id="presentationRooms"
+                 class="house-rooms-grid">
+            </div>
+
+            <h2>My pets</h2>
+
+            <div id="presentationPets"
+                 class="presentation-items">
+            </div>
+
+            <h2>My collections</h2>
+
+            <div id="presentationCollections"
+                 class="presentation-items">
+            </div>
+
+            <div id="presentationSpeakingSection"
+                 class="teacher-panel hidden">
+
+                <h2>My presentation</h2>
+
+                <div id="presentationSpeaking"
+                     class="presentation-description">
+                </div>
+
+            </div>
+
+            <div class="teacher-panel">
+
+                <h2>Ask me a question!</h2>
+
+                <div class="sentence-starters">
+
+                    <div>Have you got a pet?</div>
+
+                    <div>How many pets have you got?</div>
+
+                    <div>What is your favourite room?</div>
+
+                    <div>What is that?</div>
+
+                    <div>What are those?</div>
+
+                    <div>Has your pet got a long tail?</div>
+
+                    <div>Have you got a big collection?</div>
+
+                    <div>What have you got in your bedroom?</div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================================
+         AWARDS CEREMONY
+    ========================================== -->
+
+    <section id="awardsCeremony"
+             class="award-fullscreen hidden">
+
+        <div class="presentation-toolbar">
+
+            <span id="ceremonyCounter">
+
+                Award 1 / 16
+
+            </span>
+
+            <button id="closeCeremonyBtn"
+                    class="btn btn-secondary">
+
+                Ukončit vyhlášení
+
+            </button>
+
+        </div>
+
+        <div class="award-stage">
+
+            <p style="
+                color:#E8C975;
+                letter-spacing:4px;
+                font-weight:bold;
+            ">
+
+                MY HOME ADVENTURE AWARDS
+
+            </p>
+
+            <div id="ceremonyAwardIcon"
+                 class="award-trophy">
+
+                🏆
+
+            </div>
+
+            <h1 id="ceremonyAwardTitle">
+
+                Grammar Champion
+
+            </h1>
+
+            <p id="ceremonyAwardDescription">
+
+                And the award goes to...
+
+            </p>
+
+            <div id="ceremonySuspense">
+
+                <h2>Who is the winner?</h2>
+
+            </div>
+
+            <div id="ceremonyWinnerArea"
+                 class="hidden">
+
+                <div id="ceremonyWinnerList"
+                     class="award-winner-list">
+                </div>
+
+                <h2>Congratulations!</h2>
+
+            </div>
+
+        </div>
+
+        <div class="award-controls">
+
+            <button id="previousAwardBtn"
+                    class="btn btn-secondary">
+
+                ← Předchozí ocenění
+
+            </button>
+
+            <button id="revealAwardBtn"
+                    class="btn btn-gold btn-large">
+
+                ✨ Odhalit vítěze
+
+            </button>
+
+            <button id="nextAwardBtn"
+                    class="btn btn-primary btn-large hidden">
+
+                Další ocenění →
+
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================================
+         GENERAL INFORMATION MODAL
+    ========================================== -->
+
+    <dialog id="teacherInformationModal"
+            class="game-modal">
+
+        <h2 id="teacherInformationTitle"></h2>
+
+        <div id="teacherInformationContent"></div>
+
+        <button class="btn btn-primary"
+                data-close="teacherInformationModal">
+
+            OK
+
+        </button>
+
+    </dialog>
+
+
+    <!-- =========================================
+         FOOTER
+    ========================================== -->
+
+    <footer class="game-footer">
+
+        <span>
+
+            My Home Adventure · Teacher Dashboard
+
+        </span>
+
+        <span id="teacherConnectionStatus">
+
+            Připojování...
+
+        </span>
+
+    </footer>
+
+
+    <!-- =========================================
+         JAVASCRIPT
+    ========================================== -->
+
+    <script type="module" src="teacher.js"></script>
+
+</body>
+
+</html>

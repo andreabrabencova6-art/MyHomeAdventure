@@ -1,0 +1,1945 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#315C50">
+
+    <title>My Home Adventure</title>
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+    <!-- =========================================
+         LOADING SCREEN
+    ========================================== -->
+
+    <div id="loadingScreen" class="loading-screen">
+
+        <div class="loading-house">🏡</div>
+
+        <h1>My Home Adventure</h1>
+
+        <div class="spinner"></div>
+
+        <p>Loading your adventure...</p>
+
+    </div>
+
+
+    <!-- =========================================
+         NOTIFICATIONS
+    ========================================== -->
+
+    <div id="toastContainer"
+         class="toast-container"
+         aria-live="polite">
+    </div>
+
+
+    <!-- =========================================
+         MAIN HEADER
+    ========================================== -->
+
+    <header id="gameHeader" class="game-header hidden">
+
+        <div class="brand">
+
+            <span class="brand-icon">🏡</span>
+
+            <div>
+                <h1>My Home Adventure</h1>
+                <span>Build your own world!</span>
+            </div>
+
+        </div>
+
+        <div class="header-stats">
+
+            <div class="stat-pill">
+                🪙 <span id="headerCoins">100</span>
+            </div>
+
+            <div class="stat-pill">
+                🔑 <span id="headerKeys">0</span>/5
+            </div>
+
+            <div class="stat-pill">
+                🔥 <span id="headerStreak">0</span>
+            </div>
+
+            <div class="stat-pill">
+                ⭐ <span id="headerScore">0</span>
+            </div>
+
+        </div>
+
+        <div class="header-player">
+
+            <div id="headerAvatar"
+                 class="mini-avatar">
+            </div>
+
+            <span id="headerPlayerName">Player</span>
+
+        </div>
+
+    </header>
+
+
+    <!-- =========================================
+         WELCOME SCREEN
+    ========================================== -->
+
+    <section id="welcomeScreen" class="screen">
+
+        <div class="welcome-layout">
+
+            <div class="welcome-landscape">
+
+                <div class="sun">☀️</div>
+
+                <div class="welcome-cloud cloud-one">☁️</div>
+
+                <div class="welcome-cloud cloud-two">☁️</div>
+
+                <div class="welcome-village">
+
+                    <span>🌳</span>
+                    <span>🏠</span>
+                    <span>🏡</span>
+                    <span>🏘️</span>
+                    <span>🌲</span>
+
+                </div>
+
+                <div class="welcome-animals">
+                    🐕 🐈 🐇 🦜 🐢
+                </div>
+
+            </div>
+
+            <div class="welcome-card">
+
+                <div class="game-logo">🏡</div>
+
+                <h1>My Home Adventure</h1>
+
+                <p class="subtitle">
+                    Your house. Your pets. Your story.
+                </p>
+
+                <p>
+                    Build your dream home, rescue animals,
+                    collect treasures and discover a secret!
+                </p>
+
+                <div class="form-group">
+
+                    <label for="classCode">
+                        Class code
+                    </label>
+
+                    <input id="classCode"
+                           type="text"
+                           placeholder="Enter your class code"
+                           maxlength="20"
+                           autocomplete="off">
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="playerName">
+                        What is your name?
+                    </label>
+
+                    <input id="playerName"
+                           type="text"
+                           placeholder="Your nickname"
+                           maxlength="30"
+                           autocomplete="off">
+
+                </div>
+
+                <p id="loginError"
+                   class="error-message"
+                   aria-live="polite">
+                </p>
+
+                <button id="joinGameBtn"
+                        class="btn btn-primary btn-large">
+
+                    Start my adventure →
+
+                </button>
+
+                <button id="continueGameBtn"
+                        class="btn btn-secondary hidden">
+
+                    Continue my adventure
+
+                </button>
+
+                <p class="small-note">
+
+                    Zadej kód třídy od učitele
+                    a svou herní přezdívku.
+
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================================
+         CHARACTER CREATOR
+    ========================================== -->
+
+    <section id="characterScreen"
+             class="screen hidden">
+
+        <div class="page-heading">
+
+            <span class="eyebrow">STEP 1</span>
+
+            <h1>Create your character</h1>
+
+            <p>
+                Read the English questions and create
+                your own character.
+            </p>
+
+        </div>
+
+        <div class="character-layout">
+
+            <div class="character-preview-card">
+
+                <div id="characterPreview"
+                     class="character-preview">
+                </div>
+
+                <h2 id="characterPreviewName">
+                    My character
+                </h2>
+
+                <button id="randomCharacterBtn"
+                        class="btn btn-secondary">
+
+                    🎲 Random character
+
+                </button>
+
+            </div>
+
+            <div class="character-options-card">
+
+                <div class="form-group">
+
+                    <label for="characterGender">
+                        Are you a boy or a girl?
+                    </label>
+
+                    <select id="characterGender">
+
+                        <option value="boy">Boy</option>
+
+                        <option value="girl">Girl</option>
+
+                        <option value="character">
+                            Fantasy character
+                        </option>
+
+                    </select>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label>
+                        Choose your skin colour.
+                    </label>
+
+                    <div id="skinOptions"
+                         class="colour-options">
+                    </div>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label>
+                        What colour is your hair?
+                    </label>
+
+                    <div id="hairColourOptions"
+                         class="colour-options">
+                    </div>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label>
+                        What is your hairstyle?
+                    </label>
+
+                    <div id="hairStyleOptions"
+                         class="option-grid">
+                    </div>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label>
+                        What colour are your eyes?
+                    </label>
+
+                    <div id="eyeColourOptions"
+                         class="colour-options">
+                    </div>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label>
+                        Choose your T-shirt colour.
+                    </label>
+
+                    <div id="shirtColourOptions"
+                         class="colour-options">
+                    </div>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label>
+                        Choose your trousers.
+                    </label>
+
+                    <div id="trousersColourOptions"
+                         class="colour-options">
+                    </div>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label>
+                        What is your facial expression?
+                    </label>
+
+                    <div id="faceOptions"
+                         class="option-grid">
+                    </div>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label>
+                        Have you got glasses or freckles?
+                    </label>
+
+                    <div id="accessoryOptions"
+                         class="option-grid">
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- CHARACTER DESCRIPTION -->
+
+        <div class="description-card">
+
+            <h2>About me</h2>
+
+            <p>
+                Complete the description of your character.
+            </p>
+
+            <div id="characterDescriptionPreview"
+                 class="description-preview">
+            </div>
+
+            <label for="characterDescription">
+
+                Write at least three sentences
+                about your character.
+
+            </label>
+
+            <textarea id="characterDescription"
+                      rows="5"
+                      maxlength="1000"
+                      placeholder="My name is... I've got...">
+            </textarea>
+
+            <p id="characterError"
+               class="error-message">
+            </p>
+
+            <button id="confirmCharacterBtn"
+                    class="btn btn-primary btn-large">
+
+                My character is ready! →
+
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================================
+         HOUSE SELECTION
+    ========================================== -->
+
+    <section id="houseSelectionScreen"
+             class="screen hidden">
+
+        <div class="page-heading">
+
+            <span class="eyebrow">STEP 2</span>
+
+            <h1>Choose your dream house</h1>
+
+            <p>
+                Every starting house is free.
+                Choose your favourite!
+            </p>
+
+        </div>
+
+        <div id="houseOptions"
+             class="house-options-grid">
+        </div>
+
+        <div class="house-customisation">
+
+            <h2>Make it yours!</h2>
+
+            <div id="selectedHousePreview"
+                 class="selected-house-preview">
+            </div>
+
+            <div class="form-group">
+
+                <label>
+                    What colour are the walls?
+                </label>
+
+                <div id="houseWallOptions"
+                     class="colour-options">
+                </div>
+
+            </div>
+
+            <div class="form-group">
+
+                <label>
+                    What colour is the roof?
+                </label>
+
+                <div id="houseRoofOptions"
+                     class="colour-options">
+                </div>
+
+            </div>
+
+            <button id="confirmHouseBtn"
+                    class="btn btn-primary btn-large">
+
+                This is my house! →
+
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================================
+         STORY INTRODUCTION
+    ========================================== -->
+
+    <section id="storyScreen"
+             class="screen hidden">
+
+        <div class="story-card">
+
+            <div class="story-icon">✉️</div>
+
+            <h1>A mysterious letter...</h1>
+
+            <div class="letter">
+
+                <p>Dear Adventurer,</p>
+
+                <p>
+                    Welcome to your new home!
+                </p>
+
+                <p>
+                    This house is empty now, but
+                    you can make it wonderful.
+                </p>
+
+                <p>
+                    There is a secret treasure
+                    somewhere in this house.
+                </p>
+
+                <p>
+                    Complete five English missions
+                    and find five secret keys.
+                </p>
+
+                <p>
+                    Earn coins, buy furniture,
+                    rescue animals and collect
+                    amazing things.
+                </p>
+
+                <p>
+                    When you have got all five keys,
+                    you can open the secret attic!
+                </p>
+
+                <p>Good luck!</p>
+
+                <p>
+                    <em>The mysterious owner</em>
+                </p>
+
+            </div>
+
+            <div class="starting-reward">
+
+                <span>🪙</span>
+
+                <h2>100 starting coins!</h2>
+
+            </div>
+
+            <button id="beginStoryBtn"
+                    class="btn btn-primary btn-large">
+
+                Let's explore!
+
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================================
+         MAIN GAME
+    ========================================== -->
+
+    <main id="dashboardScreen"
+          class="screen hidden">
+
+        <div class="dashboard-layout">
+
+
+            <!-- MAIN NAVIGATION -->
+
+            <aside class="game-sidebar">
+
+                <div class="sidebar-player">
+
+                    <div id="sidebarAvatar"
+                         class="sidebar-avatar">
+                    </div>
+
+                    <h2 id="sidebarPlayerName">
+                        Player
+                    </h2>
+
+                    <span id="sidebarPlayerTitle">
+                        Young Adventurer
+                    </span>
+
+                </div>
+
+                <nav id="gameNavigation"
+                     class="game-navigation">
+
+                    <button class="nav-button active"
+                            data-view="home">
+
+                        🏡 My Home
+
+                    </button>
+
+                    <button class="nav-button"
+                            data-view="missions">
+
+                        🗺️ Missions
+
+                    </button>
+
+                    <button class="nav-button"
+                            data-view="shop">
+
+                        🛍️ Shopping Centre
+
+                    </button>
+
+                    <button class="nav-button"
+                            data-view="inventory">
+
+                        🎒 My Inventory
+
+                    </button>
+
+                    <button class="nav-button"
+                            data-view="pets">
+
+                        🐾 My Pets
+
+                    </button>
+
+                    <button class="nav-button"
+                            data-view="collections">
+
+                        💎 My Collections
+
+                    </button>
+
+                    <button class="nav-button"
+                            data-view="wardrobe">
+
+                        👕 My Wardrobe
+
+                    </button>
+
+                    <button class="nav-button"
+                            data-view="achievements">
+
+                        🏅 Achievements
+
+                    </button>
+
+                    <button class="nav-button"
+                            data-view="profile">
+
+                        📋 My Profile
+
+                    </button>
+
+                    <button id="votingNavBtn"
+                            class="nav-button hidden"
+                            data-view="voting">
+
+                        🗳️ Class Voting
+
+                    </button>
+
+                </nav>
+
+                <div class="sidebar-footer">
+
+                    <span id="saveStatus">
+                        ● Not saved yet
+                    </span>
+
+                    <button id="saveGameBtn"
+                            class="btn btn-secondary">
+
+                        💾 Save game
+
+                    </button>
+
+                </div>
+
+            </aside>
+
+
+            <!-- MAIN CONTENT -->
+
+            <div class="game-content">
+
+
+                <!-- HOME VIEW -->
+
+                <section id="homeView"
+                         class="game-view">
+
+                    <div class="view-heading">
+
+                        <div>
+
+                            <h1>My Home</h1>
+
+                            <p>
+                                Create a home you love!
+                            </p>
+
+                        </div>
+
+                        <button id="editHouseBtn"
+                                class="btn btn-secondary">
+
+                            🎨 Edit house
+
+                        </button>
+
+                    </div>
+
+                    <div class="home-overview">
+
+                        <div id="mainHousePreview"
+                             class="main-house-preview">
+                        </div>
+
+                        <div class="home-information">
+
+                            <h2 id="homeOwnerName">
+                                My dream house
+                            </h2>
+
+                            <div id="homeStatistics"
+                                 class="home-statistics">
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <h2>Explore your rooms</h2>
+
+                    <div id="houseRooms"
+                         class="house-rooms-grid">
+                    </div>
+
+                    <div id="homeStoryProgress"
+                         class="story-progress">
+                    </div>
+
+                </section>
+
+
+                <!-- MISSIONS VIEW -->
+
+                <section id="missionsView"
+                         class="game-view hidden">
+
+                    <div class="view-heading">
+
+                        <div>
+
+                            <h1>English Missions</h1>
+
+                            <p>
+                                Complete challenges.
+                                Earn coins.
+                                Find the secret keys!
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    <div class="mission-progress-card">
+
+                        <div id="missionKeys"
+                             class="mission-keys">
+                        </div>
+
+                        <div class="progress-track">
+
+                            <div id="missionProgressBar"
+                                 class="progress-fill">
+                            </div>
+
+                        </div>
+
+                        <p id="missionProgressText">
+                            0 of 6 missions completed
+                        </p>
+
+                    </div>
+
+                    <div id="missionList"
+                         class="mission-list">
+                    </div>
+
+                    <div id="freePlayCard"
+                         class="free-play-card hidden">
+
+                        <h2>🌟 Free Play Mode</h2>
+
+                        <p>
+                            Keep learning and earn
+                            more coins!
+                        </p>
+
+                        <button id="freePlayBtn"
+                                class="btn btn-primary">
+
+                            Play more challenges
+
+                        </button>
+
+                    </div>
+
+                </section>
+
+
+                <!-- SHOP VIEW -->
+
+                <section id="shopView"
+                         class="game-view hidden">
+
+                    <div class="view-heading">
+
+                        <div>
+
+                            <h1>Shopping Centre</h1>
+
+                            <p>
+                                Spend your coins wisely!
+                            </p>
+
+                        </div>
+
+                        <div class="shop-balance">
+
+                            🪙 <span id="shopCoins">0</span>
+
+                        </div>
+
+                    </div>
+
+                    <div id="shopCategoryTabs"
+                         class="category-tabs">
+                    </div>
+
+                    <div class="shop-toolbar">
+
+                        <input id="shopSearch"
+                               type="search"
+                               placeholder="Search for an item...">
+
+                        <select id="shopSort">
+
+                            <option value="default">
+                                All items
+                            </option>
+
+                            <option value="priceAsc">
+                                Cheapest first
+                            </option>
+
+                            <option value="priceDesc">
+                                Most expensive first
+                            </option>
+
+                            <option value="name">
+                                A–Z
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                    <div id="shopItems"
+                         class="shop-items-grid">
+                    </div>
+
+                    <div id="mysteryPacksSection"
+                         class="mystery-packs hidden">
+
+                        <h2>🎁 Mystery packs</h2>
+
+                        <p>
+                            Discover a surprise
+                            collectible!
+                        </p>
+
+                        <div id="mysteryPackList"
+                             class="shop-items-grid">
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                <!-- INVENTORY VIEW -->
+
+                <section id="inventoryView"
+                         class="game-view hidden">
+
+                    <div class="view-heading">
+
+                        <div>
+
+                            <h1>My Inventory</h1>
+
+                            <p>
+                                Everything you have got.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    <div id="inventoryFilters"
+                         class="category-tabs">
+                    </div>
+
+                    <div id="inventoryItems"
+                         class="inventory-grid">
+                    </div>
+
+                </section>
+
+
+                <!-- PETS VIEW -->
+
+                <section id="petsView"
+                         class="game-view hidden">
+
+                    <div class="view-heading">
+
+                        <div>
+
+                            <h1>My Pets</h1>
+
+                            <p>
+                                Meet your animal friends!
+                            </p>
+
+                        </div>
+
+                        <button id="adoptMoreBtn"
+                                class="btn btn-primary">
+
+                            Adopt a pet
+
+                        </button>
+
+                    </div>
+
+                    <div id="petGarden"
+                         class="pet-garden">
+                    </div>
+
+                    <div id="petList"
+                         class="pet-list">
+                    </div>
+
+                </section>
+
+
+                <!-- COLLECTIONS VIEW -->
+
+                <section id="collectionsView"
+                         class="game-view hidden">
+
+                    <div class="view-heading">
+
+                        <div>
+
+                            <h1>My Collections</h1>
+
+                            <p>
+                                Discover and collect
+                                amazing treasures!
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    <div id="collectionStatistics"
+                         class="collection-statistics">
+                    </div>
+
+                    <div id="collectionShelves"
+                         class="collection-shelves">
+                    </div>
+
+                </section>
+
+
+                <!-- WARDROBE VIEW -->
+
+                <section id="wardrobeView"
+                         class="game-view hidden">
+
+                    <div class="view-heading">
+
+                        <div>
+
+                            <h1>My Wardrobe</h1>
+
+                            <p>
+                                Choose your favourite outfit.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    <div class="wardrobe-layout">
+
+                        <div id="wardrobeAvatar"
+                             class="wardrobe-avatar">
+                        </div>
+
+                        <div id="wardrobeItems"
+                             class="inventory-grid">
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                <!-- ACHIEVEMENTS VIEW -->
+
+                <section id="achievementsView"
+                         class="game-view hidden">
+
+                    <div class="view-heading">
+
+                        <div>
+
+                            <h1>My Achievements</h1>
+
+                            <p>
+                                How many badges
+                                have you got?
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    <div id="achievementProgress"
+                         class="achievement-progress">
+                    </div>
+
+                    <div id="achievementList"
+                         class="achievements-grid">
+                    </div>
+
+                </section>
+
+
+                <!-- PLAYER PROFILE VIEW -->
+
+                <section id="profileView"
+                         class="game-view hidden">
+
+                    <div class="view-heading">
+
+                        <div>
+
+                            <h1>My Adventure Profile</h1>
+
+                            <p>
+                                Look at everything
+                                you have achieved!
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    <div id="playerProfileCard"
+                         class="player-profile-card">
+
+                        <div id="profileAvatar"
+                             class="profile-avatar">
+                        </div>
+
+                        <h2 id="profilePlayerName"></h2>
+
+                        <h3 id="profileTitle"></h3>
+
+                        <div id="profileDescription"></div>
+
+                        <div id="profileHouse"></div>
+
+                        <div id="profileStatistics"></div>
+
+                        <div id="profileAchievements"></div>
+
+                    </div>
+
+                    <button id="showSummaryBtn"
+                            class="btn btn-primary">
+
+                        📋 My final presentation
+
+                    </button>
+
+                </section>
+
+
+                <!-- CLASS VOTING VIEW -->
+
+                <section id="votingView"
+                         class="game-view hidden">
+
+                    <div class="view-heading">
+
+                        <div>
+
+                            <h1>Our Class Village</h1>
+
+                            <p>
+                                Explore your classmates'
+                                amazing creations.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    <div id="votingInformation"
+                         class="information-card">
+                    </div>
+
+                    <div id="votingVillage"
+                         class="village-grid">
+                    </div>
+
+                    <div id="votingConfirmation"
+                         class="information-card hidden">
+                    </div>
+
+                </section>
+
+            </div>
+
+        </div>
+
+    </main>
+
+
+    <!-- =========================================
+         ENGLISH CHALLENGE SCREEN
+    ========================================== -->
+
+    <section id="challengeScreen"
+             class="screen hidden">
+
+        <div class="challenge-container">
+
+            <div class="challenge-header">
+
+                <div>
+
+                    <span id="challengeMissionName"
+                          class="eyebrow">
+                    </span>
+
+                    <h1>English Challenge</h1>
+
+                </div>
+
+                <div class="challenge-coins">
+
+                    🪙 <span id="challengeCoins">0</span>
+
+                </div>
+
+            </div>
+
+            <div class="challenge-progress">
+
+                <span id="questionCounter">
+                    Question 1 / 10
+                </span>
+
+                <div class="progress-track">
+
+                    <div id="questionProgressBar"
+                         class="progress-fill">
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="question-card">
+
+                <span id="questionCategory"
+                      class="question-category">
+                </span>
+
+                <p id="questionInstruction"
+                   class="question-instruction">
+                </p>
+
+                <h2 id="questionText"></h2>
+
+
+                <!-- Visual tasks -->
+
+                <div id="visualQuestionArea"
+                     class="visual-question hidden">
+                </div>
+
+
+                <!-- Multiple choice -->
+
+                <div id="choiceAnswerArea"
+                     class="choice-answers hidden">
+                </div>
+
+
+                <!-- Written answers -->
+
+                <div id="writtenAnswerArea"
+                     class="written-answer hidden">
+
+                    <input id="writtenAnswer"
+                           type="text"
+                           placeholder="Write your answer..."
+                           autocomplete="off"
+                           autocorrect="off"
+                           spellcheck="false">
+
+                </div>
+
+
+                <!-- Word ordering -->
+
+                <div id="wordOrderArea"
+                     class="word-order hidden">
+
+                    <div id="selectedWords"
+                         class="selected-words">
+                    </div>
+
+                    <div id="availableWords"
+                         class="available-words">
+                    </div>
+
+                    <button id="resetWordsBtn"
+                            class="btn btn-secondary">
+
+                        Reset words
+
+                    </button>
+
+                </div>
+
+
+                <!-- Matching -->
+
+                <div id="matchingArea"
+                     class="matching-area hidden">
+
+                    <div id="matchingLeft"
+                         class="matching-column">
+                    </div>
+
+                    <div id="matchingRight"
+                         class="matching-column">
+                    </div>
+
+                </div>
+
+
+                <!-- Feedback -->
+
+                <div id="questionFeedback"
+                     class="question-feedback hidden"
+                     aria-live="polite">
+                </div>
+
+                <div class="question-actions">
+
+                    <button id="checkAnswerBtn"
+                            class="btn btn-primary btn-large">
+
+                        Check answer
+
+                    </button>
+
+                    <button id="nextQuestionBtn"
+                            class="btn btn-primary btn-large hidden">
+
+                        Next question →
+
+                    </button>
+
+                </div>
+
+            </div>
+
+            <button id="pauseChallengeBtn"
+                    class="btn btn-secondary">
+
+                Pause challenge
+
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================================
+         MISSION COMPLETED
+    ========================================== -->
+
+    <section id="missionCompleteScreen"
+             class="screen hidden">
+
+        <div class="reward-card">
+
+            <div id="missionRewardIcon"
+                 class="reward-icon">
+
+                🔑
+
+            </div>
+
+            <h1 id="missionCompleteTitle">
+                Mission completed!
+            </h1>
+
+            <p id="missionCompleteMessage"></p>
+
+            <div class="reward-statistics">
+
+                <div>
+
+                    <span>Correct answers</span>
+
+                    <strong id="missionCorrect">0</strong>
+
+                </div>
+
+                <div>
+
+                    <span>Coins earned</span>
+
+                    <strong id="missionEarned">0</strong>
+
+                </div>
+
+                <div>
+
+                    <span>Accuracy</span>
+
+                    <strong id="missionAccuracy">0%</strong>
+
+                </div>
+
+            </div>
+
+            <div id="missionRewardDetails"></div>
+
+            <button id="rewardShopBtn"
+                    class="btn btn-primary btn-large">
+
+                🛍️ Go shopping
+
+            </button>
+
+            <button id="rewardHomeBtn"
+                    class="btn btn-secondary">
+
+                🏡 Return home
+
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================================
+         SECRET TREASURE
+    ========================================== -->
+
+    <section id="treasureScreen"
+             class="screen hidden">
+
+        <div class="treasure-card">
+
+            <div class="treasure-sparkles">
+                ✨ ⭐ ✨
+            </div>
+
+            <div id="treasureChest"
+                 class="treasure-chest">
+
+                🎁
+
+            </div>
+
+            <h1>The Secret Treasure!</h1>
+
+            <p>
+                You have got all five keys.
+            </p>
+
+            <p>
+                You have completed
+                the English adventure!
+            </p>
+
+            <button id="openTreasureBtn"
+                    class="btn btn-gold btn-large">
+
+                🔑 Open the treasure chest!
+
+            </button>
+
+            <div id="treasureReward"
+                 class="treasure-reward hidden">
+
+                <h2>Congratulations!</h2>
+
+                <div class="reward-coins">
+                    🪙 +500
+                </div>
+
+                <p>
+                    Free Play Mode is unlocked!
+                </p>
+
+                <button id="treasureSummaryBtn"
+                        class="btn btn-primary">
+
+                    See my adventure summary
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================================
+         FINAL PRESENTATION
+    ========================================== -->
+
+    <section id="summaryScreen"
+             class="screen hidden">
+
+        <div class="page-heading">
+
+            <span class="eyebrow">
+                MY HOME ADVENTURE
+            </span>
+
+            <h1>Show your home!</h1>
+
+            <p>
+                Get ready to present your world
+                to your classmates.
+            </p>
+
+        </div>
+
+        <div id="finalSummaryCard"
+             class="final-summary-card">
+
+            <div class="summary-hero">
+
+                <div id="summaryAvatar"
+                     class="summary-avatar">
+                </div>
+
+                <div>
+
+                    <h1 id="summaryPlayerName"></h1>
+
+                    <h2 id="summaryPlayerTitle"></h2>
+
+                    <div id="summaryCharacterDescription">
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div id="summaryHouse"
+                 class="summary-house">
+            </div>
+
+            <h2>My rooms</h2>
+
+            <div id="summaryRooms"
+                 class="summary-rooms">
+            </div>
+
+            <h2>My pets</h2>
+
+            <div id="summaryPets"
+                 class="summary-pets">
+            </div>
+
+            <h2>My collections</h2>
+
+            <div id="summaryCollections"
+                 class="summary-collections">
+            </div>
+
+            <h2>My achievements</h2>
+
+            <div id="summaryAchievements"></div>
+
+            <h2>My English adventure</h2>
+
+            <div id="summaryStatistics"
+                 class="summary-statistics">
+            </div>
+
+        </div>
+
+
+        <!-- SPEAKING PREPARATION -->
+
+        <div class="speaking-card">
+
+            <h2>🎤 Speaking Challenge</h2>
+
+            <p>
+                Prepare your presentation.
+                Use these sentence starters.
+            </p>
+
+            <div class="sentence-starters">
+
+                <div>This is my house.</div>
+
+                <div>I've got...</div>
+
+                <div>I haven't got...</div>
+
+                <div>These are my...</div>
+
+                <div>That is my...</div>
+
+                <div>Those are my...</div>
+
+                <div>My pet has got...</div>
+
+                <div>My favourite room is...</div>
+
+                <div>I've got ... coins.</div>
+
+                <div>I've got ... collectibles.</div>
+
+            </div>
+
+            <div id="personalSpeakingPrompts">
+            </div>
+
+            <label for="speakingText">
+
+                Write your own presentation.
+
+            </label>
+
+            <textarea id="speakingText"
+                      rows="8"
+                      maxlength="3000"
+                      placeholder="Hello! This is my house...">
+            </textarea>
+
+        </div>
+
+        <div class="summary-actions">
+
+            <button id="submitSummaryBtn"
+                    class="btn btn-primary btn-large">
+
+                📤 Submit my world to my teacher
+
+            </button>
+
+            <button id="printSummaryBtn"
+                    class="btn btn-secondary">
+
+                🖨️ Print / Save as PDF
+
+            </button>
+
+            <button id="returnToGameBtn"
+                    class="btn btn-secondary">
+
+                🏡 Continue playing
+
+            </button>
+
+        </div>
+
+        <p id="summaryStatus"
+           class="information-message"
+           aria-live="polite">
+        </p>
+
+    </section>
+
+
+    <!-- =========================================
+         MODAL – ITEM PURCHASE
+    ========================================== -->
+
+    <dialog id="purchaseModal"
+            class="game-modal">
+
+        <div class="modal-header">
+
+            <h2>Buy an item</h2>
+
+            <button class="close-modal"
+                    data-close="purchaseModal"
+                    aria-label="Close">
+
+                ×
+
+            </button>
+
+        </div>
+
+        <div id="purchaseItemPreview"
+             class="purchase-item-preview">
+        </div>
+
+        <h2 id="purchaseItemName"></h2>
+
+        <p id="purchaseItemDescription"></p>
+
+        <div id="purchaseColourSection"
+             class="form-group">
+
+            <label>Choose a colour.</label>
+
+            <div id="purchaseColourOptions"
+                 class="colour-options">
+            </div>
+
+        </div>
+
+        <div id="purchaseRoomSection"
+             class="form-group">
+
+            <label for="purchaseRoom">
+
+                Where do you want to put it?
+
+            </label>
+
+            <select id="purchaseRoom"></select>
+
+        </div>
+
+        <div id="purchasePetNameSection"
+             class="form-group hidden">
+
+            <label for="purchasePetName">
+                Choose a name for your pet.
+            </label>
+
+            <input id="purchasePetName"
+                   type="text"
+                   maxlength="25"
+                   placeholder="My pet's name">
+
+        </div>
+
+        <div class="purchase-price">
+
+            Price:
+
+            🪙 <strong id="purchasePrice">0</strong>
+
+        </div>
+
+        <p id="purchaseError"
+           class="error-message">
+        </p>
+
+        <button id="confirmPurchaseBtn"
+                class="btn btn-primary btn-large">
+
+            Buy now
+
+        </button>
+
+        <button class="btn btn-secondary"
+                data-close="purchaseModal">
+
+            Cancel
+
+        </button>
+
+    </dialog>
+
+
+    <!-- =========================================
+         MODAL – ROOM EDITOR
+    ========================================== -->
+
+    <dialog id="roomModal"
+            class="game-modal room-modal">
+
+        <div class="modal-header">
+
+            <h2 id="roomEditorName">
+                My room
+            </h2>
+
+            <button class="close-modal"
+                    data-close="roomModal"
+                    aria-label="Close">
+
+                ×
+
+            </button>
+
+        </div>
+
+        <p>
+            Select an item and tap a position
+            in your room to move it.
+        </p>
+
+        <div id="roomEditorCanvas"
+             class="room-editor-canvas">
+        </div>
+
+        <div class="room-editor-controls">
+
+            <div class="form-group">
+
+                <label>Wall colour</label>
+
+                <div id="roomWallColours"
+                     class="colour-options">
+                </div>
+
+            </div>
+
+            <div class="form-group">
+
+                <label>Floor colour</label>
+
+                <div id="roomFloorColours"
+                     class="colour-options">
+                </div>
+
+            </div>
+
+        </div>
+
+        <h3>Items in this room</h3>
+
+        <div id="roomEditorItems"
+             class="room-editor-items">
+        </div>
+
+        <h3>Available items</h3>
+
+        <div id="roomAvailableItems"
+             class="room-editor-items">
+        </div>
+
+        <button id="saveRoomBtn"
+                class="btn btn-primary">
+
+            Save my room
+
+        </button>
+
+    </dialog>
+
+
+    <!-- =========================================
+         MODAL – EDIT HOUSE
+    ========================================== -->
+
+    <dialog id="houseEditModal"
+            class="game-modal">
+
+        <div class="modal-header">
+
+            <h2>Customise your house</h2>
+
+            <button class="close-modal"
+                    data-close="houseEditModal"
+                    aria-label="Close">
+
+                ×
+
+            </button>
+
+        </div>
+
+        <div id="editHousePreview"
+             class="selected-house-preview">
+        </div>
+
+        <label>Wall colour</label>
+
+        <div id="editHouseWallOptions"
+             class="colour-options">
+        </div>
+
+        <label>Roof colour</label>
+
+        <div id="editHouseRoofOptions"
+             class="colour-options">
+        </div>
+
+        <button id="saveHouseChangesBtn"
+                class="btn btn-primary">
+
+            Save changes
+
+        </button>
+
+    </dialog>
+
+
+    <!-- =========================================
+         MODAL – MYSTERY PACK REWARDS
+    ========================================== -->
+
+    <dialog id="packModal"
+            class="game-modal">
+
+        <div class="modal-header">
+
+            <h2>🎁 Mystery Pack</h2>
+
+            <button class="close-modal"
+                    data-close="packModal"
+                    aria-label="Close">
+
+                ×
+
+            </button>
+
+        </div>
+
+        <div id="packOpeningAnimation"
+             class="pack-animation">
+        </div>
+
+        <div id="packRewards"
+             class="pack-rewards">
+        </div>
+
+        <button class="btn btn-primary"
+                data-close="packModal">
+
+            Add to my collection
+
+        </button>
+
+    </dialog>
+
+
+    <!-- =========================================
+         MODAL – ACHIEVEMENT UNLOCKED
+    ========================================== -->
+
+    <dialog id="achievementModal"
+            class="game-modal achievement-modal">
+
+        <div id="unlockedAchievementIcon"
+             class="reward-icon">
+        </div>
+
+        <h2>Achievement unlocked!</h2>
+
+        <h1 id="unlockedAchievementName"></h1>
+
+        <p id="unlockedAchievementDescription"></p>
+
+        <button class="btn btn-primary"
+                data-close="achievementModal">
+
+            Amazing!
+
+        </button>
+
+    </dialog>
+
+
+    <!-- =========================================
+         MODAL – GENERAL INFORMATION
+    ========================================== -->
+
+    <dialog id="informationModal"
+            class="game-modal">
+
+        <h2 id="informationTitle"></h2>
+
+        <div id="informationContent"></div>
+
+        <button class="btn btn-primary"
+                data-close="informationModal">
+
+            OK
+
+        </button>
+
+    </dialog>
+
+
+    <!-- =========================================
+         FOOTER
+    ========================================== -->
+
+    <footer class="game-footer">
+
+        <span>
+            My Home Adventure · English Learning Game
+        </span>
+
+        <span id="connectionStatus">
+            Connecting...
+        </span>
+
+    </footer>
+
+
+    <!-- =========================================
+         JAVASCRIPT
+    ========================================== -->
+
+    <script type="module" src="game.js"></script>
+
+</body>
+
+</html>
