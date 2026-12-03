@@ -1938,8 +1938,235 @@
          JAVASCRIPT
     ========================================== -->
 
-    <script type="module" src="game.js"></script>
+    
+<!-- =========================================
+     STUDENT ACCOUNT SYSTEM
+========================================== -->
+
+<script>
+
+    // =========================================
+    // PERSONAL PASSWORD
+    // =========================================
+
+    const passwordGroup = document.createElement("div");
+
+    passwordGroup.className = "form-group";
+
+    passwordGroup.innerHTML = `
+
+        <label for="playerPassword">
+
+            Your personal password
+
+        </label>
+
+        <div style="
+            display:flex;
+            align-items:center;
+            gap:8px;
+        ">
+
+            <input id="playerPassword"
+
+                type="password"
+
+                placeholder="At least 8 characters"
+
+                minlength="8"
+
+                maxlength="64"
+
+                autocomplete="off"
+
+                style="flex:1;min-width:0;">
+
+            <button id="togglePasswordBtn"
+
+                type="button"
+
+                class="btn btn-secondary"
+
+                aria-label="Show password">
+
+                👁️
+
+            </button>
+
+        </div>
+
+        <p style="
+            font-size:12px;
+            color:#74837B;
+            margin-top:6px;
+        ">
+
+            Remember your nickname and password!
+
+        </p>
+
+    `;
+
+    document.getElementById("loginError")
+
+        .before(passwordGroup);
+
+
+    // =========================================
+    // SHOW / HIDE PASSWORD
+    // =========================================
+
+    document.getElementById("togglePasswordBtn")
+
+        .addEventListener("click", () => {
+
+            const input = document.getElementById(
+                "playerPassword"
+            );
+
+            const visible = input.type === "text";
+
+            input.type = visible
+                ? "password"
+                : "text";
+
+            document.getElementById(
+                "togglePasswordBtn"
+            ).textContent = visible
+                ? "👁️"
+                : "🙈";
+
+            document.getElementById(
+                "togglePasswordBtn"
+            ).setAttribute(
+                "aria-label",
+                visible ? "Show password" : "Hide password"
+            );
+
+        });
+
+
+    // =========================================
+    // LOGIN BUTTONS
+    // =========================================
+
+    document.getElementById("joinGameBtn")
+
+        .textContent = "✨ Start a new adventure";
+
+    document.getElementById("continueGameBtn")
+
+        .textContent = "🔑 Continue my adventure";
+
+    document.getElementById("continueGameBtn")
+
+        .classList.remove("hidden");
+
+    document.querySelector(
+
+        'label[for="playerName"]'
+
+    ).textContent = "Your nickname";
+
+    document.getElementById("playerName")
+
+        .setAttribute("autocomplete", "off");
+
+
+    // =========================================
+    // LOGIN INSTRUCTIONS
+    // =========================================
+
+    document.querySelector(".welcome-card .small-note")
+
+        .innerHTML = `
+
+            <strong>Hraješ poprvé?</strong><br>
+
+            Zadej kód třídy, přezdívku a vytvoř si
+
+            vlastní heslo. Potom klikni na
+
+            <strong>Start a new adventure.</strong>
+
+            <br><br>
+
+            <strong>Už máš rozehranou hru?</strong><br>
+
+            Zadej stejné údaje jako minule
+
+            a klikni na
+
+            <strong>Continue my adventure.</strong>
+
+            <br><br>
+
+            Své údaje si zapamatuj.
+
+            Díky nim můžeš pokračovat
+
+            i na jiném tabletu nebo počítači.
+
+        `;
+
+
+    // =========================================
+    // LOGOUT BUTTON
+    // =========================================
+
+    const logoutButton = document.createElement("button");
+
+    logoutButton.id = "studentLogoutBtn";
+
+    logoutButton.type = "button";
+
+    logoutButton.className = "btn btn-secondary hidden";
+
+    logoutButton.textContent = "🚪 Log out";
+
+    logoutButton.style.cssText = `
+        position:fixed;
+        right:16px;
+        bottom:16px;
+        z-index:999;
+        background:#FFFFFF;
+        color:#315C50;
+        box-shadow:0 3px 12px #00000020;
+    `;
+
+    document.body.appendChild(logoutButton);
+
+
+    // =========================================
+    // ACCOUNT MIGRATION BUTTON
+    // =========================================
+
+    const migrationButton = document.createElement(
+        "button"
+    );
+
+    migrationButton.id = "secureExistingAccountBtn";
+
+    migrationButton.type = "button";
+
+    migrationButton.className = "btn btn-secondary hidden";
+
+    migrationButton.textContent =
+
+        "🔒 Secure my existing adventure";
+
+    document.getElementById("continueGameBtn")
+
+        .after(migrationButton);
+
+</script>
+
+
+<!-- MAIN GAME ENGINE -->
+
+<script type="module" src="game.js"></script>
 
 </body>
 
 </html>
+

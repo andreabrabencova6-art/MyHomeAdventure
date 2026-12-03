@@ -44,7 +44,7 @@ import {
 // BASIC SETTINGS
 // ==================================================
 
-const TEACHER_UID = "0wvhLpiBeSXVjz2T5FODSYQG2do2";
+const TEACHER_UID = "lpcTAUARUogHnhbiv39uaHUw8dM2";
 
 const $ = id => document.getElementById(id);
 

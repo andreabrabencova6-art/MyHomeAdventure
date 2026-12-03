@@ -8351,7 +8351,1300 @@ document.addEventListener(
 
 hide("votingNavBtn");
 
+
+// ==================================================
+// MY HOME ADVENTURE
+// PERMANENT STUDENT ACCOUNTS
+// ==================================================
+
+import {
+
+    createUserWithEmailAndPassword,
+
+    signInWithEmailAndPassword,
+
+    signOut,
+
+    setPersistence,
+
+    browserSessionPersistence,
+
+    EmailAuthProvider,
+
+    linkWithCredential
+
+} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+
+import {
+
+    getDocFromServer
+
+} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+
+
+// ==================================================
+// ACCOUNT SETTINGS
+// ==================================================
+
+const ACCOUNT_TEACHER_UID =
+    "lpcTAUARUogHnhbiv39uaHUw8dM2";
+
+let accountBusy = false;
+
+
+// ==================================================
+// CREATE INTERNAL ACCOUNT IDENTIFIER
+// ==================================================
+
+function normalizeNickname(name) {
+
+    return name
+
+        .trim()
+
+        .normalize("NFKC")
+
+        .toLowerCase()
+
+        .replace(/\s+/g, " ");
+
+}
+
+async function studentAccountEmail(code, name) {
+
+    const identifier =
+
+        code.toUpperCase()
+
+        + ":"
+
+        + normalizeNickname(name);
+
+    const bytes = new TextEncoder().encode(
+
+        identifier
+
+    );
+
+    const hash = await crypto.subtle.digest(
+
+        "SHA-256",
+
+        bytes
+
+    );
+
+    const hex = Array.from(
+
+        new Uint8Array(hash),
+
+        byte => byte.toString(16).padStart(2, "0")
+
+    ).join("");
+
+    return "student-" + hex.slice(0, 48)
+
+        + "@myhomeadventure.invalid";
+
+}
+
+
+// ==================================================
+// ACCOUNT FORM VALIDATION
+// ==================================================
+
+function readAccountForm() {
+
+    const code = $("classCode")
+
+        .value.trim().toUpperCase();
+
+    const name = $("playerName")
+
+        .value.trim();
+
+    const password = $("playerPassword").value;
+
+    if (!/^[A-Z0-9-]{3,20}$/.test(code)) {
+
+        throw new Error(
+
+            "Enter a valid class code."
+
+        );
+
+    }
+
+    if (name.length < 1 || name.length > 30) {
+
+        throw new Error(
+
+            "Enter your nickname."
+
+        );
+
+    }
+
+    if (password.length < 8) {
+
+        throw new Error(
+
+            "Your password must have at least 8 characters."
+
+        );
+
+    }
+
+    if (password.length > 64) {
+
+        throw new Error(
+
+            "Your password is too long."
+
+        );
+
+    }
+
+    return {
+
+        code,
+
+        name,
+
+        password
+
+    };
+
+}
+
+
+// ==================================================
+// ACCOUNT BUTTONS
+// ==================================================
+
+function setAccountBusy(value) {
+
+    accountBusy = value;
+
+    [
+
+        "joinGameBtn",
+
+        "continueGameBtn",
+
+        "secureExistingAccountBtn",
+
+        "studentLogoutBtn"
+
+    ].forEach(id => {
+
+        if ($(id)) {
+
+            $(id).disabled = value;
+
+        }
+
+    });
+
+}
+
+
+// ==================================================
+// FRIENDLY LOGIN ERROR MESSAGES
+// ==================================================
+
+function accountError(error) {
+
+    const messages = {
+
+        "auth/email-already-in-use":
+
+            "This nickname is already registered. Use Continue my adventure or choose another nickname.",
+
+        "auth/invalid-credential":
+
+            "Incorrect nickname, class code or password.",
+
+        "auth/user-not-found":
+
+            "No matching account found.",
+
+        "auth/wrong-password":
+
+            "Incorrect password.",
+
+        "auth/weak-password":
+
+            "Choose a stronger password.",
+
+        "auth/too-many-requests":
+
+            "Too many attempts. Try again later.",
+
+        "auth/network-request-failed":
+
+            "Connection failed. Check your internet connection.",
+
+        "auth/operation-not-allowed":
+
+            "Password accounts are not enabled in Firebase.",
+
+        "auth/credential-already-in-use":
+
+            "This nickname already belongs to another account.",
+
+        "permission-denied":
+
+            "Access denied. Check the class code and contact your teacher."
+
+    };
+
+    return messages[error.code]
+
+        || error.message
+
+        || "Something went wrong.";
+
+}
+
+
+// ==================================================
+// PASSWORD AND PRIVACY
+// ==================================================
+
+function clearPassword() {
+
+    $("playerPassword").value = "";
+
+    $("playerPassword").type = "password";
+
+    if ($("togglePasswordBtn")) {
+
+        $("togglePasswordBtn").textContent = "👁️";
+
+        $("togglePasswordBtn").setAttribute(
+
+            "aria-label",
+
+            "Show password"
+
+        );
+
+    }
+
+}
+
+function removeLocalPlayerCopy(userId, classCode) {
+
+    if (!userId || !classCode) return;
+
+    try {
+
+        localStorage.removeItem(
+
+            `mha-${classCode}-${userId}`
+
+        );
+
+    } catch (error) {
+
+        console.warn(error);
+
+    }
+
+}
+
+
+// ==================================================
+// LOCAL SAVE – SHARED TABLET PROTECTION
+// ==================================================
+
+const previousSaveLocal = saveLocal;
+
+saveLocal = function() {
+
+    if (!player || !currentUser) return;
+
+    // Legacy anonymous accounts keep their existing
+    // local backup until account migration.
+
+    if (currentUser.isAnonymous) {
+
+        previousSaveLocal();
+
+        return;
+
+    }
+
+    // Permanent accounts save their progress in Firebase.
+    // Do not store personal game data on shared tablets.
+
+    removeLocalPlayerCopy(
+
+        currentUser.uid,
+
+        player.classCode
+
+    );
+
+    try {
+
+        localStorage.setItem(
+
+            "mha-last-class",
+
+            player.classCode
+
+        );
+
+    } catch (error) {
+
+        console.warn(error);
+
+    }
+
+};
+
+
+// ==================================================
+// RESET ACTIVE GAME SESSION
+// ==================================================
+
+function resetAccountSession() {
+
+    clearTimeout(saveTimer);
+
+    if (classUnsubscribe) {
+
+        classUnsubscribe();
+
+        classUnsubscribe = null;
+
+    }
+
+    player = null;
+
+    currentUser = null;
+
+    currentClass = null;
+
+    classActive = false;
+
+    currentView = "home";
+
+    editingRoom = null;
+
+    selectedRoomItem = null;
+
+    purchaseItem = null;
+
+    currentQuestion = null;
+
+    answerChecked = false;
+
+}
+
+
+// ==================================================
+// LOAD A PLAYER FROM FIREBASE
+// ==================================================
+
+async function loadStudentAdventure(
+
+    code,
+
+    name,
+
+    createNew = false
+
+) {
+
+    currentUser = auth.currentUser;
+
+    if (!currentUser) {
+
+        throw new Error(
+
+            "You are not signed in."
+
+        );
+
+    }
+
+    if (currentUser.uid === ACCOUNT_TEACHER_UID) {
+
+        throw new Error(
+
+            "Please use a separate browser for the teacher account."
+
+        );
+
+    }
+
+    const classSnapshot = await getDocFromServer(
+
+        doc(db, "classes", code)
+
+    );
+
+    if (!classSnapshot.exists()) {
+
+        throw new Error("Class not found.");
+
+    }
+
+    currentClass = classSnapshot.data();
+
+    if (currentClass.active !== true) {
+
+        throw new Error(
+
+            "Your teacher has closed this class."
+
+        );
+
+    }
+
+    const reference = doc(
+
+        db,
+
+        "classes",
+
+        code,
+
+        "players",
+
+        currentUser.uid
+
+    );
+
+    const existing = await getDocFromServer(reference);
+
+    classActive = true;
+
+    if (existing.exists()) {
+
+        player = restorePlayer(existing.data());
+
+    } else {
+
+        if (!createNew) {
+
+            throw new Error(
+
+                "No saved adventure found in this class."
+
+            );
+
+        }
+
+        player = createPlayer(name, code);
+
+        const saved = await saveGame();
+
+        if (!saved) {
+
+            throw new Error(
+
+                "Your adventure could not be saved."
+
+            );
+
+        }
+
+    }
+
+    watchClass();
+
+    clearPassword();
+
+    show("studentLogoutBtn");
+
+    hide("secureExistingAccountBtn");
+
+    text("connectionStatus", "● Connected");
+
+    toast(
+
+        "Welcome, " + player.name + "!"
+
+    );
+
+    if (player.stage === "character") {
+
+        $("characterDescription").value =
+
+            player.characterDescription || "";
+
+        renderCharacterCreator();
+
+        showScreen("characterScreen");
+
+    } else if (player.stage === "house") {
+
+        renderHouseSelection();
+
+        showScreen("houseSelectionScreen");
+
+    } else if (player.stage === "story") {
+
+        showScreen("storyScreen");
+
+    } else {
+
+        openDashboard("home");
+
+    }
+
+}
+
+
+// ==================================================
+// REGISTER OR LOG IN
+// ==================================================
+
+joinGame = async function(resume = false) {
+
+    if (accountBusy) return;
+
+    text("loginError", "");
+
+    setAccountBusy(true);
+
+    let signedInForAttempt = false;
+
+    try {
+
+        const {
+
+            code,
+
+            name,
+
+            password
+
+        } = readAccountForm();
+
+        const email = await studentAccountEmail(
+
+            code,
+
+            name
+
+        );
+
+        const existingUser = auth.currentUser;
+
+        if (
+
+            existingUser
+
+            && existingUser.uid === ACCOUNT_TEACHER_UID
+
+        ) {
+
+            throw new Error(
+
+                "The teacher is signed in. Use a separate browser."
+
+            );
+
+        }
+
+        // Preserve existing anonymous adventures.
+
+        if (existingUser?.isAnonymous) {
+
+            const existing = await getDocFromServer(
+
+                doc(
+
+                    db,
+
+                    "classes",
+
+                    code,
+
+                    "players",
+
+                    existingUser.uid
+
+                )
+
+            );
+
+            if (existing.exists()) {
+
+                show("secureExistingAccountBtn");
+
+                throw new Error(
+
+                    "You have an existing adventure. Use Secure my existing adventure to keep your progress."
+
+                );
+
+            }
+
+            if (!confirm(
+
+                "Leave the old guest account and continue? Any adventure in another class must be secured first."
+
+            )) {
+
+                return;
+
+            }
+
+            await signOut(auth);
+
+        } else if (existingUser) {
+
+            await signOut(auth);
+
+        }
+
+        // Keep the new account only for this browser session.
+
+        await setPersistence(
+
+            auth,
+
+            browserSessionPersistence
+
+        );
+
+        if (resume) {
+
+            await signInWithEmailAndPassword(
+
+                auth,
+
+                email,
+
+                password
+
+            );
+
+        } else {
+
+            await createUserWithEmailAndPassword(
+
+                auth,
+
+                email,
+
+                password
+
+            );
+
+        }
+
+        signedInForAttempt = true;
+
+        // Registration can create the first adventure.
+        // Login normally loads the existing adventure.
+
+        await loadStudentAdventure(
+
+            code,
+
+            name,
+
+            !resume
+
+        );
+
+    } catch (error) {
+
+        console.error(error);
+
+        if (signedInForAttempt) {
+
+            await saveQueue.catch(() => {});
+
+            resetAccountSession();
+
+            await signOut(auth).catch(console.error);
+
+        }
+
+        clearPassword();
+
+        text(
+
+            "loginError",
+
+            accountError(error)
+
+        );
+
+    } finally {
+
+        setAccountBusy(false);
+
+    }
+
+};
+
+
+// ==================================================
+// MIGRATE ANONYMOUS ACCOUNT
+// ==================================================
+
+async function secureExistingAdventure() {
+
+    if (accountBusy) return;
+
+    setAccountBusy(true);
+
+    text("loginError", "");
+
+    try {
+
+        const user = auth.currentUser;
+
+        if (!user || !user.isAnonymous) {
+
+            throw new Error(
+
+                "No existing guest account found."
+
+            );
+
+        }
+
+        const {
+
+            code,
+
+            name,
+
+            password
+
+        } = readAccountForm();
+
+        const classSnapshot = await getDocFromServer(
+
+            doc(db, "classes", code)
+
+        );
+
+        if (
+
+            !classSnapshot.exists()
+
+            || classSnapshot.data().active !== true
+
+        ) {
+
+            throw new Error(
+
+                "Class not found or closed."
+
+            );
+
+        }
+
+        const reference = doc(
+
+            db,
+
+            "classes",
+
+            code,
+
+            "players",
+
+            user.uid
+
+        );
+
+        const existing = await getDocFromServer(
+
+            reference
+
+        );
+
+        if (!existing.exists()) {
+
+            throw new Error(
+
+                "No existing adventure found in this class."
+
+            );
+
+        }
+
+        if (
+
+            normalizeNickname(name)
+
+            !== normalizeNickname(existing.data().name)
+
+        ) {
+
+            throw new Error(
+
+                "Enter the nickname of your original adventure."
+
+            );
+
+        }
+
+        const email = await studentAccountEmail(
+
+            code,
+
+            name
+
+        );
+
+        const credential =
+
+            EmailAuthProvider.credential(
+
+                email,
+
+                password
+
+            );
+
+        const oldUid = user.uid;
+
+        const result = await linkWithCredential(
+
+            user,
+
+            credential
+
+        );
+
+        currentUser = result.user;
+
+        if (currentUser.uid !== oldUid) {
+
+            throw new Error(
+
+                "Account identity could not be preserved."
+
+            );
+
+        }
+
+        await currentUser.getIdToken(true);
+
+        await setPersistence(
+
+            auth,
+
+            browserSessionPersistence
+
+        );
+
+        await loadStudentAdventure(
+
+            code,
+
+            name,
+
+            false
+
+        );
+
+        removeLocalPlayerCopy(
+
+            oldUid,
+
+            code
+
+        );
+
+        toast(
+
+            "Your adventure is now protected by your password!"
+
+        );
+
+    } catch (error) {
+
+        console.error(error);
+
+        clearPassword();
+
+        text(
+
+            "loginError",
+
+            accountError(error)
+
+        );
+
+    } finally {
+
+        setAccountBusy(false);
+
+    }
+
+}
+
+
+// ==================================================
+// STUDENT LOGOUT
+// ==================================================
+
+async function logoutStudent() {
+
+    if (accountBusy) return;
+
+    if (!confirm(
+
+        "Save your adventure and log out?"
+
+    )) {
+
+        return;
+
+    }
+
+    setAccountBusy(true);
+
+    try {
+
+        clearTimeout(saveTimer);
+
+        // Temporarily block interaction with the game
+        // while the final save is being completed.
+
+        const previousPointerEvents =
+
+            document.body.style.pointerEvents;
+
+        document.body.style.pointerEvents = "none";
+
+        try {
+
+            if (player && classActive) {
+
+                const saved = await saveGame();
+
+                if (!saved) {
+
+                    throw new Error(
+
+                        "Your game could not be saved. Check your connection before logging out."
+
+                    );
+
+                }
+
+            } else if (player) {
+
+                if (!confirm(
+
+                    "The class is closed. Unsaved changes cannot be saved. Log out anyway?"
+
+                )) {
+
+                    return;
+
+                }
+
+            }
+
+            await saveQueue;
+
+            clearTimeout(saveTimer);
+
+            if (player && currentUser) {
+
+                removeLocalPlayerCopy(
+
+                    currentUser.uid,
+
+                    player.classCode
+
+                );
+
+            }
+
+            resetAccountSession();
+
+            await signOut(auth);
+
+            clearPassword();
+
+            $("playerName").value = "";
+
+            // Reload to remove the previous student's
+            // information from the visible interface.
+
+            window.location.reload();
+
+        } finally {
+
+            document.body.style.pointerEvents =
+
+                previousPointerEvents;
+
+        }
+
+    } catch (error) {
+
+        console.error(error);
+
+        alert(accountError(error));
+
+    } finally {
+
+        setAccountBusy(false);
+
+    }
+
+}
+
+
+// ==================================================
+// NEW INITIALIZATION
+// ==================================================
+
+initialize = async function() {
+
+    try {
+
+        const user = await new Promise(
+
+            (resolve, reject) => {
+
+                const unsubscribe = onAuthStateChanged(
+
+                    auth,
+
+                    user => {
+
+                        unsubscribe();
+
+                        resolve(user);
+
+                    },
+
+                    reject
+
+                );
+
+            }
+
+        );
+
+        currentUser = user;
+
+        const lastClass = localStorage.getItem(
+
+            "mha-last-class"
+
+        );
+
+        if (lastClass) {
+
+            $("classCode").value = lastClass;
+
+        }
+
+        if (
+
+            user
+
+            && user.uid === ACCOUNT_TEACHER_UID
+
+        ) {
+
+            text(
+
+                "loginError",
+
+                "The teacher is signed in. Open the student game in a separate browser."
+
+            );
+
+        } else if (user?.isAnonymous) {
+
+            show("secureExistingAccountBtn");
+
+            if (lastClass) {
+
+                try {
+
+                    const snapshot =
+
+                        await getDocFromServer(
+
+                            doc(
+
+                                db,
+
+                                "classes",
+
+                                lastClass,
+
+                                "players",
+
+                                user.uid
+
+                            )
+
+                        );
+
+                    if (snapshot.exists()) {
+
+                        $("playerName").value =
+
+                            snapshot.data().name || "";
+
+                    }
+
+                } catch (error) {
+
+                    console.warn(error);
+
+                }
+
+            }
+
+        } else if (user) {
+
+            // Refreshing the page returns to the login form
+            // instead of exposing an old game session.
+
+            await signOut(auth);
+
+            currentUser = null;
+
+        }
+
+        text(
+
+            "connectionStatus",
+
+            "● Ready"
+
+        );
+
+        show("continueGameBtn");
+
+        hide("studentLogoutBtn");
+
+    } catch (error) {
+
+        console.error(error);
+
+        text(
+
+            "connectionStatus",
+
+            "Connection problem"
+
+        );
+
+        text(
+
+            "loginError",
+
+            accountError(error)
+
+        );
+
+    } finally {
+
+        hide("loadingScreen");
+
+        showScreen("welcomeScreen");
+
+    }
+
+};
+
+
+// ==================================================
+// NEW ACCOUNT EVENT LISTENERS
+// ==================================================
+
+click(
+
+    "secureExistingAccountBtn",
+
+    secureExistingAdventure
+
+);
+
+click(
+
+    "studentLogoutBtn",
+
+    logoutStudent
+
+);
+
+
+// Enter in nickname field moves to password,
+// instead of accidentally registering an account.
+
+$("playerName")?.addEventListener(
+
+    "keydown",
+
+    event => {
+
+        if (event.key === "Enter") {
+
+            event.preventDefault();
+
+            event.stopImmediatePropagation();
+
+            $("playerPassword").focus();
+
+        }
+
+    },
+
+    true
+
+);
+
+
+// Enter in password field attempts login.
+// New registration requires the explicit button.
+
+$("playerPassword")?.addEventListener(
+
+    "keydown",
+
+    event => {
+
+        if (event.key === "Enter") {
+
+            event.preventDefault();
+
+            joinGame(true);
+
+        }
+
+    }
+
+);
+
+
+// ==================================================
+// START THE UPDATED GAME
+// ==================================================
+
+hide("votingNavBtn");
+
 initialize();
+
+
+// ==================================================
+// END OF STUDENT ACCOUNT SYSTEM
+// ==================================================
 
 
 // ==================================================
