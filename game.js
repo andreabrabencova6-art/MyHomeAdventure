@@ -1784,118 +1784,42 @@ function statCard(label, value) {
 // ==================================================
 
 const graphicTypes = [
-
-    "bed",
-    "lamp",
-    "sofa",
-    "chair",
-    "desk",
-    "table",
-    "shelf",
-    "wardrobe",
-    "rug",
-    "plant",
-    "poster",
-    "books",
-    "window",
-    "computer"
-
+    "bed", "lamp", "sofa", "chair", "desk", "table", "shelf",
+    "wardrobe", "rug", "plant", "poster", "books", "window", "computer",
+    "armchair", "television", "laptop", "fridge", "cooker", "cupboard",
+    "microwave", "bath", "shower", "toilet", "mirror", "storagebox",
+    "bedside", "piano", "fireplace", "aquarium", "washingmachine",
+    "vase", "clock", "curtains", "cushion", "flowerbed", "bench",
+    "fence", "pond", "pool", "doghouse", "rabbithouse", "birdhouse",
+    "swing", "slide"
 ];
 
 function graphicType(item) {
-
     if (!item) return "generic";
-
-    if (item.id === "f31") return "table";
-
-    if (item.id === "f05") return "chair";
-
     if (item.id === "f14") return "shelf";
-
-    if (item.id === "f26") return "generic";
-
-    if (item.id === "g09") return "generic";
-
     return detectGraphicType(item);
-
 }
 
 function itemGraphic(item, colour) {
-
     if (!item) return "";
-
     const type = graphicType(item);
-
-    if (
-
-        graphicTypes.includes(type)
-
-        && ["furniture", "decorations"].includes(
-            item.category
-        )
-
-    ) {
-
+    if (graphicTypes.includes(type) &&
+        ["furniture", "decorations", "garden"].includes(item.category)) {
         return `
-
-            <div style="
-                width:100%;
-                height:100%;
-                max-width:180px;
-                display:flex;
-                align-items:center;
-                justify-content:center;
-                pointer-events:none;
-            ">
-
-                ${renderFurnitureGraphic(item, {
-
-                    type,
-
-                    color: colour || undefined
-
-                })}
-
-            </div>
-
-        `;
-
+            <div class="item-svg-graphic" style="
+                width:100%;height:100%;max-width:180px;
+                display:flex;align-items:center;justify-content:center;
+                pointer-events:none;">
+                ${renderFurnitureGraphic(item, { type, color: colour || undefined })}
+            </div>`;
     }
-
-    return `
-
-        <span style="
-            display:inline-block;
-            pointer-events:none;
-        ">
-
-            ${item.icon}
-
-        </span>
-
-    `;
-
+    return `<span class="item-emoji-graphic" style="display:inline-block;pointer-events:none;line-height:1.2;">${escape(item.icon)}</span>`;
 }
 
 function itemGraphicPreview(item, colour) {
-
-    return `
-
-        <div style="
-            width:100%;
-            height:110px;
-            display:flex;
-            align-items:center;
-            justify-content:center;
-            font-size:55px;
-        ">
-
-            ${itemGraphic(item, colour)}
-
-        </div>
-
-    `;
-
+    return `<div class="large-graphic-preview" style="width:100%;height:135px;display:flex;align-items:center;justify-content:center;font-size:85px;">
+        ${itemGraphic(item, colour)}
+    </div>`;
 }
 
 
@@ -2307,7 +2231,7 @@ function roomScene(roomId, interactive = false) {
                             width:${width}%;
                             height:${height}%;
 
-                            transform:translate(-50%,-50%);
+                            transform:translate(-50%,-50%) scaleX(${entry.flipped === true ? -1 : 1});
 
                             z-index:${index + 2};
 
@@ -2328,7 +2252,7 @@ function roomScene(roomId, interactive = false) {
                             user-select:none;
                         ">
 
-                        ${itemGraphic(item, entry.colour)}
+                        ${item.category === "pets" ? animatedPetGraphic(item) : itemGraphic(item, entry.colour)}
 
                     </div>
 
@@ -2784,6 +2708,21 @@ function renderRoomEditor() {
 
         });
 
+    const flipButton = $("flipRoomItemBtn");
+    if (flipButton) {
+        const selectedEntry = player.inventory.find(entry =>
+            entry.uid === selectedRoomItem && entry.room === editingRoom);
+        flipButton.disabled = !selectedEntry;
+        flipButton.onclick = () => {
+            if (!classActive) return;
+            const entry = player.inventory.find(item =>
+                item.uid === selectedRoomItem && item.room === editingRoom);
+            if (!entry) return;
+            entry.flipped = entry.flipped !== true;
+            renderRoomEditor();
+            scheduleSave();
+        };
+    }
     enableFurnitureDragging();
 
 }
@@ -5662,6 +5601,24 @@ function renderInventory() {
 // PETS
 // ==================================================
 
+function petAnimationClass(itemId) {
+    const animations = {
+        p01:"pet-walk", p02:"pet-walk", p03:"pet-walk", p04:"pet-walk",
+        p05:"pet-jump", p06:"pet-run", p07:"pet-run", p08:"pet-run",
+        p09:"pet-run", p10:"pet-fly", p11:"pet-fly", p12:"pet-swim",
+        p13:"pet-swim", p14:"pet-slow", p15:"pet-crawl", p16:"pet-jump",
+        p17:"pet-crawl", p18:"pet-crawl", p19:"pet-fly", p20:"pet-walk",
+        p21:"pet-walk", p22:"pet-walk", p23:"pet-walk", p24:"pet-slow",
+        p25:"pet-crawl"
+    };
+    return animations[itemId] || "pet-walk";
+}
+
+function animatedPetGraphic(item) {
+    if (!item) return "";
+    return `<span class="animated-pet ${petAnimationClass(item.id)}">${escape(item.icon)}</span>`;
+}
+
 function renderPets() {
 
     const pets = player.inventory.filter(entry =>
@@ -5677,10 +5634,9 @@ function renderPets() {
         pets.map(entry => `
 
             <span class="pet-icon"
-
+                style="animation:none; padding:10px 24px;"
                 title="${escape(entry.name)}">
-
-                ${getItemById(entry.itemId).icon}
+                ${animatedPetGraphic(getItemById(entry.itemId))}
 
             </span>
 

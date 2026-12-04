@@ -4479,8 +4479,7 @@ roomScene = function(player, room) {
 
                                 height:${height}%;
 
-                                transform:translate(-50%,-50%);
-
+transform:translate(-50%,-50%) scaleX(${entry.flipped === true ? -1 : 1});
                                 z-index:${index + 2};
 
                                 display:flex;
@@ -4677,4 +4676,183 @@ console.log(
 
 // ==================================================
 // END OF TEACHER GRAPHICS UPDATE
+// ==================================================
+// ==================================================
+// TEACHER – UPDATED GRAPHICS AND ANIMATED PETS
+// ==================================================
+
+teacherGraphicTypes.push(
+
+    "armchair",
+    "television",
+    "laptop",
+    "fridge",
+    "cooker",
+    "cupboard",
+    "microwave",
+    "bath",
+    "shower",
+    "toilet",
+    "mirror",
+    "storagebox",
+    "bedside",
+    "piano",
+    "fireplace",
+    "aquarium",
+    "washingmachine",
+    "vase",
+    "clock",
+    "curtains",
+    "cushion",
+    "flowerbed",
+    "bench",
+    "fence",
+    "pond",
+    "pool",
+    "doghouse",
+    "rabbithouse",
+    "birdhouse",
+    "swing",
+    "slide"
+
+);
+
+teacherGraphicType = function(item) {
+
+    if (!item) return "generic";
+
+    if (item.id === "f14") return "shelf";
+
+    return detectGraphicType(item);
+
+};
+
+function teacherPetAnimation(itemId) {
+
+    const animations = {
+
+        p01: "pet-walk",
+        p02: "pet-walk",
+        p03: "pet-walk",
+        p04: "pet-walk",
+        p05: "pet-jump",
+        p06: "pet-run",
+        p07: "pet-run",
+        p08: "pet-run",
+        p09: "pet-run",
+        p10: "pet-fly",
+        p11: "pet-fly",
+        p12: "pet-swim",
+        p13: "pet-swim",
+        p14: "pet-slow",
+        p15: "pet-crawl",
+        p16: "pet-jump",
+        p17: "pet-crawl",
+        p18: "pet-crawl",
+        p19: "pet-fly",
+        p20: "pet-walk",
+        p21: "pet-walk",
+        p22: "pet-walk",
+        p23: "pet-walk",
+        p24: "pet-slow",
+        p25: "pet-crawl"
+
+    };
+
+    return animations[itemId] || "pet-walk";
+
+}
+
+teacherItemGraphic = function(item, colour) {
+
+    if (!item) return "";
+
+    const type = teacherGraphicType(item);
+
+    // Animated animals
+
+    if (item.category === "pets") {
+
+        return `
+
+            <span class="animated-pet ${teacherPetAnimation(item.id)}"
+                style="
+                    display:inline-block;
+                    pointer-events:none;
+                ">
+
+                ${esc(item.icon)}
+
+            </span>
+
+        `;
+
+    }
+
+    // Furniture, decorations and garden items
+
+    if (
+
+        teacherGraphicTypes.includes(type)
+
+        && [
+
+            "furniture",
+            "decorations",
+            "garden"
+
+        ].includes(item.category)
+
+    ) {
+
+        return `
+
+            <div style="
+                width:100%;
+                height:100%;
+                display:flex;
+                align-items:center;
+                justify-content:center;
+                pointer-events:none;
+            ">
+
+                ${renderFurnitureGraphic(item, {
+
+                    type,
+
+                    color: colour
+                        ? safeColour(colour)
+                        : undefined
+
+                })}
+
+            </div>
+
+        `;
+
+    }
+
+    // Other items
+
+    return `
+
+        <span style="
+            display:inline-block;
+            pointer-events:none;
+        ">
+
+            ${esc(item.icon)}
+
+        </span>
+
+    `;
+
+};
+
+console.log(
+    "Teacher – updated graphics and animated pets loaded."
+);
+
+// ==================================================
+// END OF UPDATE
 // ==================================================
